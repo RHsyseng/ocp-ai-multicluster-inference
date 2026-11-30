@@ -30,7 +30,7 @@ metadata:
 spec:
   channel: "stable-4.22"
   name: ocs-operator
-  source: pinned-redhat-operators
+  source: redhat-operators
   sourceNamespace: openshift-marketplace
 ---
 apiVersion: operators.coreos.com/v1alpha1
@@ -43,7 +43,7 @@ metadata:
 spec:
   channel: "stable-4.22"
   name: mcg-operator
-  source: pinned-redhat-operators
+  source: redhat-operators
   sourceNamespace: openshift-marketplace
 ---
 apiVersion: operators.coreos.com/v1alpha1
@@ -56,7 +56,7 @@ metadata:
 spec:
   channel: "stable-4.22"
   name: odf-operator
-  source: pinned-redhat-operators
+  source: redhat-operators
   sourceNamespace: openshift-marketplace
 ---
 apiVersion: operators.coreos.com/v1alpha1
@@ -69,5 +69,5 @@ metadata:
 spec:
   channel: "stable-4.22"
   name: odf-csi-addons-operator
-  source: pinned-redhat-operators
+  source: redhat-operators
   sourceNamespace: openshift-marketplace

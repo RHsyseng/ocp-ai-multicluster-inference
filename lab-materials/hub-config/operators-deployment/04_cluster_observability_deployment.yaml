@@ -19,6 +19,6 @@ metadata:
 spec:
   channel: stable
   name: cluster-observability-operator
-  source: pinned-redhat-operators
+  source: redhat-operators
   sourceNamespace: openshift-marketplace
   installPlanApproval: Automatic

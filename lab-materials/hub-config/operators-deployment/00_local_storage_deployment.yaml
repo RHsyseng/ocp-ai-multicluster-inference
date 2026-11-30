@@ -23,6 +23,6 @@ metadata:
 spec:
   channel: "stable"
   name: local-storage-operator
-  source: pinned-redhat-operators
+  source: redhat-operators
   sourceNamespace: openshift-marketplace
   installPlanApproval: Automatic

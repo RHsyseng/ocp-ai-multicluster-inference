@@ -40,5 +40,5 @@ metadata:
 spec:
   channel: "release-2.17"
   name: advanced-cluster-management
-  source: pinned-redhat-operators
+  source: redhat-operators
   sourceNamespace: openshift-marketplace
