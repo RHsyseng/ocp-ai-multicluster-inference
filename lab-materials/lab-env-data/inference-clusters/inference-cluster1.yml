@@ -19,8 +19,8 @@ users_dev: developer
 users_devpassword: CHANGE_DEV_PWD
 users_admin: admin
 users_adminpassword: CHANGE_ADMIN_PWD
-metallb_pool: gridlabnetwork
-metallb_range: 192.168.125.41-192.168.125.45
+metallb_ranges:
+- 192.168.125.41-192.168.125.45
 metallb_autoassign: true
 apps:
 - name: users
