@@ -10,7 +10,7 @@ disconnected: false
 manifests: manifests
 disk_size: 120
 extra_disks: [120]
-memory: 26000
+memory: 32000
 numcpus: 16
 ctlplanes: 3
 workers: 0
