@@ -14,23 +14,27 @@ memory: 32000
 numcpus: 16
 ctlplanes: 3
 workers: 0
+bgp_cpu: 50m
+bgp_memory: 128Mi
+coredns_cpu: 50m
+coredns_memory: 128Mi
+haproxy_cpu: 50m
+haproxy_memory: 256Mi
+keepalived_cpu: 10m
+keepalived_memory: 64Mi
+mdns_cpu: 10m
+mdns_memory: 32Mi
 metal3: false
 network: gridlabnetwork
 users_dev: developer
 users_devpassword: CHANGE_DEV_PWD
 users_admin: admin
 users_adminpassword: CHANGE_ADMIN_PWD
-metallb_ranges:
-- 192.168.125.12-192.168.125.19
-metallb_autoassign: true
 apps:
 - name: users
 - name: openshift-gitops-operator
   catalog: pinned-redhat-operators
   channel: latest
-- name: metallb-operator
-  catalog: pinned-redhat-operators
-  channel: stable
 vmrules:
 - hub-bootstrap:
     nets:
