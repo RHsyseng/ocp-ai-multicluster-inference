@@ -22,7 +22,7 @@ users_adminpassword: CHANGE_ADMIN_PWD
 apps:
 - name: users
 - name: lvms-operator
-  catalog: pinned-redhat-operators
+  catalog: redhat-operators
   channel: stable-4.22
 vmrules:
 - inference-entrypoint-sno:

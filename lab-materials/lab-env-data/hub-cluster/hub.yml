@@ -33,7 +33,7 @@ users_adminpassword: CHANGE_ADMIN_PWD
 apps:
 - name: users
 - name: openshift-gitops-operator
-  catalog: pinned-redhat-operators
+  catalog: redhat-operators
   channel: latest
 vmrules:
 - hub-bootstrap:
