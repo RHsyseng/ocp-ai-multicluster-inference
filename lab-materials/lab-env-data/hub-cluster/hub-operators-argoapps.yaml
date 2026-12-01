@@ -11,7 +11,7 @@ spec:
     server: 'https://kubernetes.default.svc'
   source:
     path: lab-materials/hub-config/operators-deployment
-    repoURL: 'http://infra.grid.lab:3000/student/ocp-ai-multicluster-inference.git'
+    repoURL: 'https://infra.grid.lab:3000/student/ocp-ai-multicluster-inference.git'
     targetRevision: lab-3.6
   project: default
   syncPolicy:
@@ -37,7 +37,7 @@ spec:
     server: 'https://kubernetes.default.svc'
   source:
     path: lab-materials/hub-config/operators-config
-    repoURL: 'http://infra.grid.lab:3000/student/ocp-ai-multicluster-inference.git'
+    repoURL: 'https://infra.grid.lab:3000/student/ocp-ai-multicluster-inference.git'
     targetRevision: lab-3.6
   project: default
   syncPolicy:
