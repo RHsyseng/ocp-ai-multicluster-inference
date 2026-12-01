@@ -30,6 +30,8 @@ users_dev: developer
 users_devpassword: CHANGE_DEV_PWD
 users_admin: admin
 users_adminpassword: CHANGE_ADMIN_PWD
+ca: |
+  CHANGE_LAB_CA
 apps:
 - name: users
 - name: openshift-gitops-operator
