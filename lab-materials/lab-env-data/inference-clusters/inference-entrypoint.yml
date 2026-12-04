@@ -7,7 +7,7 @@ domain: grid.lab
 disconnected: false
 disk_size: 120
 extra_disks: [120]
-memory: 36000
+memory: 32000
 numcpus: 32
 ctlplanes: 1
 workers: 0

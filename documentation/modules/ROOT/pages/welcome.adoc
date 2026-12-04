@@ -5,10 +5,10 @@
 [#ocp-ai-multicluster-inference-lab]
 == Red Hat Lab - AI Multicluster Inference on OpenShift
 
-This lab guides you through configuring and operating an **AI multicluster
+This lab guides you through configuring and operating an **AI distributed multicluster
 inference** platform built on Red Hat OpenShift AI (RHOAI). It is delivered
 through the **Showroom** environment: lab content on the left, and the lab
-environment (terminals and a web browser) on the right.
+environment (web browser) on the right.
 
 The lab has two parts:
 
