@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Organization IdP onboarding · AI Grid</title>
+  <link rel="icon" href="/static/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/static/style.css">
+  <script src="/static/app.js" defer></script>
+</head>
+<body>
+  <header class="masthead">
+    <div class="wrap">
+      <p class="eyebrow">AI Grid</p>
+      <h1>Organization IdP onboarding</h1>
+      <dl id="connection" class="connection"><div><dt>Hub</dt><dd>loading…</dd></div></dl>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <ul id="warnings" class="warnings" hidden></ul>
+
+    <section class="card">
+      <h2>Onboard an organization</h2>
+      <p class="intro">
+        Creates realm <code>&lt;org&gt;-idp</code> on the hub Keycloak to stand in for the organization's own
+        identity provider: its groups, the <code>saas-broker</code> client that realm <code>saas</code> signs in
+        with, the users, and the client secret Secret that the provider console reads. Running it again for the
+        same organization is safe: it skips what exists.
+      </p>
+      <form id="onboard-form" novalidate>
+        <div class="fields">
+          <label>Organization
+            <input id="organization" name="organization" placeholder="acme" autocomplete="off" spellcheck="false" required>
+            <span class="hint">Lowercase letters, digits and hyphens. It becomes the broker alias and the console's organization name.</span>
+          </label>
+          <label>Email domain
+            <input id="domain" name="domain" placeholder="acme.com" autocomplete="off" spellcheck="false">
+            <span class="hint">Users sign in with <code>&lt;username&gt;@&lt;domain&gt;</code>; the domain sends them to this realm.</span>
+          </label>
+        </div>
+
+        <dl id="preview" class="preview"></dl>
+
+        <h3>Users</h3>
+        <p class="hint">Admins get groups ai-grid-users and ai-grid-admins and client role admins; users get group ai-grid-users and client role users. First and last names default to the username.</p>
+        <div class="custom-groups">
+          <label for="custom-groups">Custom groups
+            <textarea id="custom-groups" rows="3" placeholder="ai-grid-bob&#10;engineering" spellcheck="false"></textarea>
+            <span class="hint">One flat group name per line. Select groups for each user below. On day two, load the realm's groups before adding users.</span>
+          </label>
+          <button type="button" id="load-existing-groups" class="secondary">Load existing groups</button>
+          <span id="groups-status" class="hint" role="status"></span>
+        </div>
+        <div class="table-scroll">
+          <table id="users" class="users">
+            <thead>
+              <tr><th>Role</th><th>Username</th><th>First name</th><th>Last name</th><th>Password</th><th>Custom groups</th><th><span class="visually-hidden">Actions</span></th></tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
+        <button type="button" id="add-user" class="secondary">Add user</button>
+
+        <ul id="form-errors" class="errors" hidden></ul>
+        <div class="actions">
+          <button type="submit" id="submit" class="primary">Onboard</button>
+        </div>
+      </form>
+    </section>
+
+    <section id="progress-card" class="card" hidden>
+      <h2>Progress</h2>
+      <ol id="progress" class="progress"></ol>
+    </section>
+
+    <section id="result-card" class="card" hidden>
+      <h2>Finish in the provider console</h2>
+      <ol class="next-steps">
+        <li>
+          <p>Open <span id="console-link">the provider console</span>, then <b>Organizations</b>, <b>Create organization</b>, and enter:</p>
+          <table id="console-values" class="values"><tbody></tbody></table>
+          <button type="button" id="copy-all" class="secondary">Copy all</button>
+        </li>
+        <li>
+          <p>Sign in to the MaaS portal as one of the users to check the sign-in: Keycloak copies the groups and roles at each sign-in.</p>
+          <ul id="portal-links" class="links"></ul>
+          <ul id="user-emails" class="links"></ul>
+        </li>
+        <li>
+          <p>Grant models: <span id="subscription-hint"></span></p>
+        </li>
+      </ol>
+    </section>
+
+    <section class="card">
+      <div class="card-title">
+        <h2>Onboarded realms</h2>
+        <button type="button" id="refresh" class="secondary">Refresh</button>
+      </div>
+      <div class="table-scroll">
+        <table id="realms" class="realms">
+          <thead>
+            <tr><th>Realm</th><th>Users</th><th>Hub Secret</th><th>Console organization</th><th>Domains</th><th>Status</th><th><span class="visually-hidden">Actions</span></th></tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+      </div>
+      <p id="realms-status" class="hint"></p>
+    </section>
+  </main>
+
+  <template id="user-row">
+    <tr>
+      <td>
+        <select class="role" aria-label="Role">
+          <option value="admin">Admin</option>
+          <option value="user">User</option>
+        </select>
+      </td>
+      <td><input class="username" aria-label="Username" placeholder="alice" autocomplete="off" spellcheck="false"></td>
+      <td><input class="first-name" aria-label="First name" placeholder="optional" autocomplete="off"></td>
+      <td><input class="last-name" aria-label="Last name" placeholder="optional" autocomplete="off"></td>
+      <td class="password-cell">
+        <input class="password" type="password" aria-label="Password" autocomplete="new-password">
+        <button type="button" class="reveal secondary">Show</button>
+        <button type="button" class="generate secondary">Generate</button>
+      </td>
+      <td><div class="group-selectors"><span class="hint">No custom groups</span></div></td>
+      <td><button type="button" class="remove link" aria-label="Remove this user">Remove</button></td>
+    </tr>
+  </template>
+</body>
+</html>

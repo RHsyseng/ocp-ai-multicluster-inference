@@ -76,11 +76,9 @@ From this Firefox browser, you can access various consoles. The consoles used in
 
 image::showroom-app-6.png[Showroom App Web Browser Bookmarks]
 
-If you close the Firefox browser, you can reopen it by right-clicking on the right side of the screen and selecting "Firefox".
+If you close the Firefox browser, it reopens automatically after a few seconds.
 
-image::showroom-app-7.png[Showroom App Web Browser Recovery]
-
-Clipboard should be synced between your desktop and the Firefox browser, in case this is not working you can send copied content to the browser's clipboard by clicking the small black menu on the left, and selecting "Clipboard."
+Clipboard is synced between your desktop and the Firefox browser. Your browser may ask for permission to access the clipboard, allow it to keep the clipboard in sync. In case this is not working, you can send copied content to the browser's clipboard by clicking the small handle on the left edge of the screen to open the sidebar, and pasting the content in the "Clipboard" section.
 
 image::showroom-app-8.png[Showroom App Web Browser Clipboard Menu]
 

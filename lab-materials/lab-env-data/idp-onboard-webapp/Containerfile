@@ -1,0 +1,40 @@
+# Fedora rather than UBI: a UBI image built on a subscribed RHEL host can pick up
+# subscription-only RHEL packages and repository files, which can't be
+# published. To move to a newer base, take its digest from
+#   skopeo inspect --format '{{.Digest}}' docker://registry.fedoraproject.org/fedora-minimal:<release>
+# and regenerate requirements.txt for its Python version (README.md).
+ARG BASE=registry.fedoraproject.org/fedora-minimal:45@sha256:dab83377099e06cdb304283661a3cb2b7c242996f684d8e4df47712348210e52
+
+FROM ${BASE} AS dependencies
+RUN dnf5 install -y --nodocs --setopt=install_weak_deps=0 python3 python3-pip \
+    && dnf5 clean all
+COPY requirements.txt /tmp/requirements.txt
+# Wheels only, each matching a hash in requirements.txt: no package build script runs.
+RUN python3 -m pip install --no-cache-dir --only-binary=:all: --require-hashes \
+    --target /opt/idp-onboarding/site -r /tmp/requirements.txt
+
+# The final image has Python and the locked packages, and no pip or setuptools.
+# python3 requires the pip wheel that ensurepip installs from; this image never
+# installs packages, so it goes too.
+FROM ${BASE}
+RUN dnf5 install -y --nodocs --setopt=install_weak_deps=0 python3 \
+    && dnf5 clean all \
+    && rpm -e --nodeps python-pip-wheel
+COPY --from=dependencies /opt/idp-onboarding/site /opt/idp-onboarding/site
+WORKDIR /opt/idp-onboarding
+COPY app.py errors.py hub.py keycloak_admin.py launcher.py onboarding.py ./
+COPY static ./static
+
+# The hub kubeconfig and the sign-in password arrive as podman secrets (README.md).
+ENV PYTHONPATH=/opt/idp-onboarding/site \
+    PYTHONDONTWRITEBYTECODE=1 \
+    PYTHONUNBUFFERED=1 \
+    KUBECONFIG=/run/secrets/hub-kubeconfig \
+    LISTEN_ADDRESS=127.0.0.1:8383
+
+USER 1001
+EXPOSE 8383
+# With ENTRYPOINT, podman run IMAGE --disable-onboard-auth reaches the
+# launcher as an argument. --preload makes configuration errors fail startup.
+ENTRYPOINT ["python3", "launcher.py"]
+CMD []

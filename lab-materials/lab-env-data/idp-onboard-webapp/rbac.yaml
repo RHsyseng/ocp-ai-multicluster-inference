@@ -1,0 +1,143 @@
+# What the IdP onboarding page needs on the hub, and nothing more, for a
+# ServiceAccount whose token the page uses instead of a cluster-admin
+# kubeconfig (README.md). Reading maas-db/keycloak-secrets still gives it
+# Keycloak's master realm admin. On a hub managed through Git, add these to an
+# Application rather than applying them by hand.
+apiVersion: v1
+kind: ServiceAccount
+metadata:
+  name: idp-onboarding
+  namespace: ai-grid-idp-secrets
+---
+# The organizations' client secrets: list (metadata), read, create and update.
+apiVersion: rbac.authorization.k8s.io/v1
+kind: Role
+metadata:
+  name: idp-onboarding
+  namespace: ai-grid-idp-secrets
+rules:
+  - apiGroups: [""]
+    resources: [secrets]
+    verbs: [get, list, create, patch]
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata:
+  name: idp-onboarding
+  namespace: ai-grid-idp-secrets
+roleRef:
+  apiGroup: rbac.authorization.k8s.io
+  kind: Role
+  name: idp-onboarding
+subjects:
+  - kind: ServiceAccount
+    name: idp-onboarding
+    namespace: ai-grid-idp-secrets
+---
+# Keycloak's admin login and its public Route.
+apiVersion: rbac.authorization.k8s.io/v1
+kind: Role
+metadata:
+  name: idp-onboarding
+  namespace: maas-db
+rules:
+  - apiGroups: [""]
+    resources: [secrets]
+    resourceNames: [keycloak-secrets]
+    verbs: [get]
+  - apiGroups: [route.openshift.io]
+    resources: [routes]
+    resourceNames: [keycloak]
+    verbs: [get]
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata:
+  name: idp-onboarding
+  namespace: maas-db
+roleRef:
+  apiGroup: rbac.authorization.k8s.io
+  kind: Role
+  name: idp-onboarding
+subjects:
+  - kind: ServiceAccount
+    name: idp-onboarding
+    namespace: ai-grid-idp-secrets
+---
+# The CA that signs the Keycloak Route.
+apiVersion: rbac.authorization.k8s.io/v1
+kind: Role
+metadata:
+  name: idp-onboarding
+  namespace: openshift-config-managed
+rules:
+  - apiGroups: [""]
+    resources: [configmaps]
+    resourceNames: [default-ingress-cert]
+    verbs: [get]
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata:
+  name: idp-onboarding
+  namespace: openshift-config-managed
+roleRef:
+  apiGroup: rbac.authorization.k8s.io
+  kind: Role
+  name: idp-onboarding
+subjects:
+  - kind: ServiceAccount
+    name: idp-onboarding
+    namespace: ai-grid-idp-secrets
+---
+# The provider console's link.
+apiVersion: rbac.authorization.k8s.io/v1
+kind: Role
+metadata:
+  name: idp-onboarding
+  namespace: ai-grid-provider-console
+rules:
+  - apiGroups: [route.openshift.io]
+    resources: [routes]
+    verbs: [list]
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata:
+  name: idp-onboarding
+  namespace: ai-grid-provider-console
+roleRef:
+  apiGroup: rbac.authorization.k8s.io
+  kind: Role
+  name: idp-onboarding
+subjects:
+  - kind: ServiceAccount
+    name: idp-onboarding
+    namespace: ai-grid-idp-secrets
+---
+# The Secrets' namespace, and the ingress sites for the MaaS portal links.
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRole
+metadata:
+  name: idp-onboarding
+rules:
+  - apiGroups: [""]
+    resources: [namespaces]
+    resourceNames: [ai-grid-idp-secrets]
+    verbs: [get]
+  - apiGroups: [cluster.open-cluster-management.io]
+    resources: [managedclusters]
+    verbs: [list]
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRoleBinding
+metadata:
+  name: idp-onboarding
+roleRef:
+  apiGroup: rbac.authorization.k8s.io
+  kind: ClusterRole
+  name: idp-onboarding
+subjects:
+  - kind: ServiceAccount
+    name: idp-onboarding
+    namespace: ai-grid-idp-secrets
