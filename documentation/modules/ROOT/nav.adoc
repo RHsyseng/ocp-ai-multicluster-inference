@@ -13,15 +13,15 @@
 
 * xref:acronyms.adoc[Acronyms used in the lab]
 
-* xref:mci-intro.adoc[Introduction to Red Hat OpenShift AI Multi-Cluster Inference]
+* xref:mci-intro.adoc[Introduction to Red Hat OpenShift AI Multicluster Inference]
 ** xref:mci-intro.adoc#service-provider-pov[Service Provider PoV]
 ** xref:mci-intro.adoc#journey-to-multicluster-inference[The Journey to Multicluster Inference]
-** xref:mci-intro.adoc#distributed-multicluster-inference-architecture[Distributed Multi-Cluster Inference architecture]
+** xref:mci-intro.adoc#distributed-multicluster-inference-architecture[Distributed Multicluster Inference architecture]
 ** xref:mci-intro.adoc#inference-entrypoint-clusters[Inference Entrypoint Clusters]
 ** xref:mci-intro.adoc#inference-clusters[Inference Clusters]
 ** xref:mci-intro.adoc#ai-gateways[AI Gateways]
-** xref:mci-intro.adoc#multicluster-inference-routing[Multi-Cluster Inference routing]
-*** xref:mci-intro.adoc#why-multicluster-routing-is-hard[Why Multi-Cluster Routing is Hard]
+** xref:mci-intro.adoc#multicluster-inference-routing[Multicluster Inference routing]
+*** xref:mci-intro.adoc#why-multicluster-routing-is-hard[Why Multicluster Routing is Hard]
 *** xref:mci-intro.adoc#where-does-glbs-fit[Where does Global LoadBalancer Service Fit?]
 *** xref:mci-intro.adoc#how-intelligent-routing-works[How Intelligent Routing works]
 **** xref:mci-intro.adoc#keeping-the-kv-cache-warm[Keeping the KV Cache Warm]
@@ -47,7 +47,7 @@
 ** xref:personas.adoc#org-admin-boundary[What an Organization Admin can and cannot do]
 
 * xref:identity-management.adoc[Identity Management]
-** xref:identity-management.adoc#tenant-identity-onboarding[Tenant onboarding and identity integration]
+** xref:identity-management.adoc#tenant-identity-onboarding[Organization onboarding and identity integration]
 *** xref:identity-management.adoc#breakglass[The breakglass account]
 ** xref:identity-management.adoc#identity-sign-in-keys[Sign-in and API keys]
 ** xref:identity-management.adoc#identity-auth-layers[Authentication layers]
@@ -59,12 +59,14 @@
 * xref:web-consoles.adoc[Web Consoles]
 ** xref:web-consoles.adoc#cloud-provider-admin-console[Cloud Provider Admin Console]
 ** xref:web-consoles.adoc#maas-customer-portal[MaaS Customer Portal]
+
 * xref:lab-environment-introduction.adoc[Lab Environment Introduction]
 ** xref:lab-environment-introduction.adoc#git-server[Git Server]
 ** xref:lab-environment-introduction.adoc#cloud-provider-admin-console[Cloud Provider Admin Console]
 ** xref:lab-environment-introduction.adoc#maas-customer-portal[MaaS Customer Portal]
 ** xref:lab-environment-introduction.adoc#idp-onboarding-webapp[IdP Onboarding WebApp]
 ** xref:lab-environment-introduction.adoc#chat-webapp[Chat webapp]
+
 * xref:cloud-provider-admin-console.adoc[Cloud Provider Admin Console]
 ** xref:cloud-provider-admin-console.adoc#ai-grid-section[AI Grid Section]
 ** xref:cloud-provider-admin-console.adoc#monitoring-section[Monitoring Section]
@@ -72,23 +74,29 @@
 ** xref:cloud-provider-admin-console.adoc#organizations-section[Organizations Section]
 ** xref:cloud-provider-admin-console.adoc#models-section[Models Section]
 ** xref:cloud-provider-admin-console.adoc#subscriptions-section[Subscriptions Section]
-* xref:deploying-models-into-the-grid.adoc[Deploying Models into the grid]
+
+* xref:deploying-models-into-the-grid.adoc[Deploying Models into the Grid]
 ** xref:deploying-models-into-the-grid.adoc#deploying-models[Deploying models]
+
 * xref:onboarding-an-organization.adoc[Onboarding an Organization]
 ** xref:onboarding-an-organization.adoc#onboarding-wonka-org[Onboarding Wonka Organization]
 ** xref:onboarding-an-organization.adoc#onboarding-stark-org[Onboarding Stark Organization]
+
 * xref:managing-model-subscriptions.adoc[Managing Model Subscriptions]
 ** xref:managing-model-subscriptions.adoc#wonka-subscriptions[Wonka Subscriptions]
 ** xref:managing-model-subscriptions.adoc#stark-subscriptions[Stark Subscriptions]
+
 * xref:accessing-models-as-org-users.adoc[Accessing Models as Org Users]
 ** xref:accessing-models-as-org-users.adoc#model-endpoints[Model Endpoints]
 ** xref:accessing-models-as-org-users.adoc#creating-api-keys[Creating API Keys]
 ** xref:accessing-models-as-org-users.adoc#inference-requests[Inference Requests]
 ** xref:accessing-models-as-org-users.adoc#revoking-api-keys[Revoking API Keys]
+
 * xref:accessing-observability.adoc[Accessing Observability]
 ** xref:accessing-observability.adoc#regular-user-observability[Regular User Observability]
 ** xref:accessing-observability.adoc#org-admin-user-observability[Org Admin User Observability]
 ** xref:accessing-observability.adoc#cloud-provider-admin-observability[Cloud Provider Admin Observability]
+
 * xref:closing-thoughts.adoc[Closing Thoughts]
 ** xref:closing-thoughts.adoc#what-we-covered[What We Covered]
 ** xref:closing-thoughts.adoc#what-we-didnt-cover[What We Didn't Cover]

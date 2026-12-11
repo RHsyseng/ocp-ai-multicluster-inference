@@ -1,6 +1,6 @@
 = Acronyms used in the lab
 include::_attributes.adoc[]
-:profile: 5g-ran-lab
+:profile: ocp-ai-multicluster-inference
 
 [cols="1,1"]
 |===
@@ -22,13 +22,16 @@ include::_attributes.adoc[]
 |Service Provider
 
 |AGN
-|AI Grid Network
+|AI Grid Networking
 
 |GLBS
 |Global Load Balancing Service
 
 |GW
 |Gateway
+
+|IdP
+|Identity Provider
 
 |PPE
 |Praxis Policy Engine
@@ -37,7 +40,7 @@ include::_attributes.adoc[]
 |Conflict-free Replicated Data Type
 
 |SWIM
-|Scalable Weakly-consistent Infenction-style Process Group Membership
+|Scalable Weakly-consistent Infection-style Process Group Membership
 
 |mTLS
 |Mutual TLS

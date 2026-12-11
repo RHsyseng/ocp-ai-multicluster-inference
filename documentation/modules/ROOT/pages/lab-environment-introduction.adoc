@@ -2,7 +2,7 @@
 include::_attributes.adoc[]
 :profile: ocp-ai-multicluster-inference
 
-Before jumping into the hands-on sections, let's get familiar with the lab environment we have available and I would recommend taking a second read of the xref:introduction.adoc#what-you-will-achieve[What You Will Achieve] section.
+Before jumping into the hands-on sections, let's get familiar with the lab environment we have available. We also recommend taking a second read of the xref:introduction.adoc#what-you-will-achieve[What You Will Achieve] section.
 
 ifeval::["{demo_environment}" != "true"]
 CAUTION: The following lab sections rely on having a lab environment accessible in order to do the hands-on work. If you're a Red Hatter, you can order a lab environment already set up for you on the https://demo.redhat.com[Red Hat Demo Platform]. You just need to order the lab named `TBD`. Notice that it has a cost of ~ $56 to run through the lab. When the lab is launched, by default you will have 12 hours to complete it before it is destroyed. The estimated time to finish the lab might look like X hours total (Xh provisioning time, Xh lab work, Xh margin). If you need further time, it can be manually extended up to 24h in total. If you still need to deploy a lab environment, follow the guide available xref:lab-environment.adoc[here].
@@ -11,7 +11,7 @@ endif::[]
 [#git-server]
 == Git Server
 
-A https://forgejo.org/[Forgejo] server is running on the infrastructure host, you can reach it at https://infra.grid.lab:3000/. You can access through the pre-configured Firefox image:forgejo-bookmark.png[Forgejo bookmark icon] bookmark.
+A https://forgejo.org/[Forgejo] server is running on the infrastructure host, you can reach it at https://infra.grid.lab:3000/. You can access it through the pre-configured Firefox image:forgejo-bookmark.png[Forgejo bookmark icon] bookmark.
 
 Credentials for the git server.
 
@@ -23,7 +23,7 @@ You will use these credentials to log in to the Forgejo WebUI and manage your sh
 [#cloud-provider-admin-console]
 == Cloud Provider Admin Console
 
-The cloud provider admin console for this grid deployment is reachable at https://ai-grid-provider-console-ai-grid-provider-console.apps.hub.grid.lab.
+The Cloud Provider Admin Console for this grid deployment is reachable at https://ai-grid-provider-console-ai-grid-provider-console.apps.hub.grid.lab.
 
 You can reach the cloud provider admin console through the pre-configured Firefox image:cpa-console-bookmark.png[Cloud Provider Admin console bookmark icon] bookmark.
 
@@ -40,7 +40,7 @@ endif::[]
 [#maas-customer-portal]
 == MaaS Customer Portal
 
-The MaaS customer portal for this grid deployment is reachable at https://maas.apps.inference-entrypoint.grid.lab/maas-portal.
+The MaaS Customer Portal for this grid deployment is reachable at https://maas.apps.inference-entrypoint.grid.lab/maas-portal.
 
 You can reach the MaaS customer portal through the pre-configured Firefox image:maas-customer-portal-bookmark.png[MaaS Customer Portal bookmark icon] bookmark.
 
@@ -58,7 +58,7 @@ IMPORTANT: This webapp was built for this lab and only for this lab, it's not su
 [#chat-webapp]
 == Chat webapp
 
-A webapp that is used to demonstrate inference requests smart routing capabilities through the hands-on exercises is reachable at http://infra.grid.lab:8282/.
+A webapp used to demonstrate the smart routing capabilities of inference requests through the hands-on exercises is reachable at http://infra.grid.lab:8282/.
 
 You can reach the webapp through the pre-configured Firefox image:chat-app-bookmark.png[Chat WebApp] bookmark.
 

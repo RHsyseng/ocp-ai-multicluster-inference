@@ -7,7 +7,7 @@ We have the models deployed, but before we can provide access to them, we need t
 [#onboarding-wonka-org]
 == Onboarding Wonka Organization
 
-Let's start by accessing the IDP Onboarding WebAPP (remember you can use the bookmark). You will get presented with the following screen:
+Let's start by accessing the IdP Onboarding WebApp (remember you can use the bookmark). You will get presented with the following screen:
 
 image:idp-onboard-1.png[IDP Onboard WebApp]
 
@@ -34,19 +34,19 @@ Once you're in the WebApp, fill the fields as follows:
 * Password: `charlie123`
 * Custom Groups: `sales`
 
-This is how it should look like:
+This is how it should look:
 
 image:idp-onboard-2.png[IDP Onboard WebApp]
 
 Once you're done, click `Onboard`.
 
-When the onboard operation finishes, the web app will output the relevant configs that need to be configured in the Cloud Provider Admin console.
+When the onboarding operation finishes, the web app will output the relevant configuration that needs to be set in the Cloud Provider Admin Console.
 
 image:idp-onboard-3.png[IDP Onboard WebApp 2]
 
 Now, we need to go back to the Cloud Provider Admin Console and go to the `Organizations` section.
 
-1. Click on `Create organization`.
+1. Click `Create organization`.
 2. Name:
 +
 [.console-input]
@@ -147,7 +147,7 @@ https://keycloak-maas-db.apps.hub.grid.lab/realms/wonka-idp/protocol/openid-conn
 16. Click `Next`.
 17. Click `Create organization`.
 
-This is how the review should look like:
+This is how the review step should look:
 
 image:org-onboard-1.png[Org Onboard Review]
 
@@ -158,9 +158,9 @@ image:org-onboard-2.png[Org Onboard Review]
 [#onboarding-stark-org]
 == Onboarding Stark Organization
 
-Same as we did with Wonka org, this time with Stark. Here the relevant settings:
+We repeat what we did with the Wonka organization, this time for Stark. Here are the relevant settings:
 
-Go to the IDP Onboard webapp and fill the details as follows:
+Go to the IdP Onboarding WebApp and fill the details as follows:
 
 - Organization: `stark`
 - Email domain: `stark.com`
@@ -183,7 +183,7 @@ Go to the IDP Onboard webapp and fill the details as follows:
 
 After the webapp onboards the organization, go to the Cloud Provider Admin Console and enroll this new org under Organizations as we did with Wonka.
 
-This is how the review should look like:
+This is how the review step should look:
 
 image:org-onboard-3.png[Org Onboard Review]
 

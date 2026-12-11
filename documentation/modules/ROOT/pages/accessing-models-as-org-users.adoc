@@ -2,7 +2,7 @@
 include::_attributes.adoc[]
 :profile: ocp-ai-multicluster-inference
 
-In this section we will access as the different users that we created as part of the organization onboarding, we will see how the different users see the models and what difference exists between what org admins and org users can / can't do.
+In this section we will log in as the different users we created as part of the organization onboarding, we will see the models each of them has access to, and what difference exists between what org admins and org users can and cannot do.
 
 [#model-endpoints]
 == Model Endpoints
@@ -13,7 +13,7 @@ Let's start by checking which models each user has access to, if you remember fr
 - Wonka's `sales` users (charlie) can see `facebook-opt-125m` model.
 - Stark's `operations` (tony) and `sales` (jarvis) users can see `facebook-opt-125m`.
 
-First, we will be accessing with `Charlie` from the Wonka's organization:
+First, we will log in as `Charlie` from the Wonka organization:
 
 1. Access the MaaS Customer Portal (you can use the bookmark).
 2. You will get presented with the following login screen:
@@ -46,10 +46,10 @@ image:access-models-4.png[Willy's model endpoints]
 
 Now repeat the operation for the users in the Stark organization.
 
-1. Login as `Tony` (tony@stark.com - tony/tony123) and as `Jarvis` (jarvis@stark.com - jarvis/jarvis123) you will see the same model endpoints.
+1. Log in as `Tony` (`tony@stark.com` - `tony/tony123`) and as `Jarvis` (`jarvis@stark.com` - `jarvis/jarvis123`); you will see the same model endpoints.
 2. Tony:
 +
-image:access-models-5.png[Tonys's model endpoints]
+image:access-models-5.png[Tony's model endpoints]
 +
 3. Jarvis:
 +
@@ -60,9 +60,9 @@ image:access-models-6.png[Jarvis's model endpoints]
 
 Users need to create API keys to be able to access models, in this section we will create the required API keys that will be used for the next sections.
 
-You should be logged in as `Jarvis` if you have been following the previous section, if not, access the Customer Portal UI and login as Jarvis.
+You should be logged in as `Jarvis` if you have been following the previous section; if not, access the Customer Portal UI and log in as `Jarvis`.
 
-1. Once logged, click on `API keys` in the left menu.
+1. Once logged in, click `API keys` in the left menu.
 2. Then click the blue `Create API Key` button:
 +
 image:access-models-7.png[Jarvis API Key]
@@ -81,7 +81,7 @@ image:access-models-8.png[Jarvis API Key creation]
 +
 image:access-models-9.png[Jarvis API Key creation]
 +
-6. Copy the key to a safe location, you won't be able to get it back, we will be using it later.
+6. Copy the key to a safe location; you won't be able to get it back. We will be using it later.
 7. The key shows up in the UI:
 +
 image:access-models-10.png[Jarvis API Keys]
@@ -93,12 +93,12 @@ We are going to repeat this operation for all users.
 +
 image:access-models-11.png[Tony API Keys]
 +
-3. Tony can see API keys from users within the Stark organization because Tony is an organization admin, and as such, can revoke other user keys (i.e: key gets compromised).
+3. Tony can see API keys from users within the Stark organization because Tony is an organization admin and, as such, can revoke other users' keys (for example, if a key gets compromised).
 4. From the UI, create an API key for the following users and save them safely:
 +
 - Tony -> Name: `tony-lab-key`, Subscription: `stark-operations`, Expiration: `Use max value of 90 days`
 - Willy -> Name: `willy-lab-key`, Subscription: `wonka-operations`, Expiration: `Use max value of 90 days`
-- Charlie -> Name: `willy-lab-key`, Subscription: `wonka-sales`, Expiration: `Use max value of 90 days`
+- Charlie -> Name: `charlie-lab-key`, Subscription: `wonka-sales`, Expiration: `Use max value of 90 days`
 
 [#inference-requests]
 == Inference Requests
@@ -125,7 +125,7 @@ Let's start by doing some requests as `Charlie`.
 +
 image:access-models-14.png[Distributed Inference Chat Web App]
 +
-3. The `Gateway` endpoint has been pre-filled for you, this is the right value which was not showing correctly in the previous section `https://maas.apps.inference-entrypoint.grid.lab`.
+3. The `Gateway` endpoint has been pre-filled for you. This is the right value, which was not showing correctly in the previous screen: `https://maas.apps.inference-entrypoint.grid.lab`.
 4. Add Charlie's API key in the `Bearer token` section:
 +
 image:access-models-15.png[Api Key input]
@@ -133,13 +133,13 @@ image:access-models-15.png[Api Key input]
 5. Once you add the API key, the app will discover available models. Remember Charlie can only see the facebook model.
 6. Type whatever you want in the chat box, the model will answer (may take a bit):
 +
-IMPORTANT: We're running the models on CPU, and those are really small models. Don't expect anything but giberish output.
+IMPORTANT: We're running the models on CPU, and those are really small models. Don't expect anything but gibberish output.
 +
 image:access-models-16.png[Model]
 +
 7. If you keep texting the model, the chat UI will show which inference cluster is answering. If you run out of tokens, the UI will show that you have been rate-limited.
 +
-NOTE: Each session should stick to the same cluster to benefinit from kv-cache being pre-computed there. Try to start a few different chats and you will see how grid sends requests to the different inference clusters (providing the model is deployed in more than one site).
+NOTE: Each session should stick to the same cluster to benefit from the KV cache being kept warm there. Try to start a few different chats and you will see how the grid sends requests to the different inference clusters (providing the model is deployed in more than one site).
 
 Now that you know how to get access to models, make sure to run some requests with the different API keys we generated. We want to use all of them so we can see metrics in the future.
 
@@ -160,7 +160,7 @@ Let's see how we can revoke an API Key for one of the users from our organizatio
 image:access-models-17.png[Revoke Key]
 +
 5. Access the Distributed Inference Chat Web App (you can use the bookmark).
-6. Configure Charlie's key and you will see you cannot longer make requests:
+6. Configure Charlie's key and you will see that you can no longer make requests:
 +
 image:access-models-18.png[Revoke Key]
 

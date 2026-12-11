@@ -7,7 +7,7 @@ The solution provides two new web consoles:
 [#cloud-provider-admin-console]
 == Cloud Provider Admin Console
 
-An admistration console targeting cloud provider administrators, the ones in charge of the AI Grid infrastructure and onboarding customers into it.
+An administration console targeting the cloud provider administrators in charge of the AI Grid infrastructure and of onboarding customers into it.
 
 From this console, cloud provider admins can:
 
@@ -24,9 +24,9 @@ From this console, cloud provider admins can:
 - Subscribe organizations to models.
 
 [#maas-customer-portal]
-== MaaS Customer portal
+== MaaS Customer Portal
 
-A customer-facing portal for the different customers to log with their IdP and get access to the models they've got access in the grid.
+A customer-facing portal where customers log in with their IdP and get access to the models they are entitled to in the grid.
 
 From this console, customers can:
 
@@ -36,7 +36,5 @@ From this console, customers can:
 
 This portal supports two different roles for users accessing it:
 
-- Organizational User: Can view data related to themselves and can mint/revoke their own API keys only.
-- Organizational Admin: Can view all the data from their organization and revoke API keys from users withing their org.
-
-## TODO ADD IMAGES WHEN WE HAVE STUFF
+- Organization User: Can view data related to themselves and can mint/revoke their own API keys only.
+- Organization Admin: Can view all the data from their organization and revoke API keys from users within their organization.

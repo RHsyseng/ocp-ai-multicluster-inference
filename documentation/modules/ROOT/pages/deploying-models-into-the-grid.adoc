@@ -1,18 +1,18 @@
-= Deploying Models into the grid
+= Deploying Models into the Grid
 include::_attributes.adoc[]
 :profile: ocp-ai-multicluster-inference
 
-Now that we have seen the different Cloud Provider Admin console sections, let's get started by deploying two models.
+Now that we have seen the different Cloud Provider Admin Console sections, let's get started by deploying two models.
 
 [#deploying-models]
 == Deploying models
 
-We can deploy models using HuggingFace handlers (hf://org/model), Model Car (oci://model-image), S3 Buckets (s3://bucket/model), and PVCs (pvc://pvc-name)
+We can deploy models using HuggingFace handlers (hf://org/model), Model Car (oci://model-image), S3 Buckets (s3://bucket/model), and PVCs (pvc://pvc-name).
 
 1. Access the Cloud Provider Admin Console.
-2. On the left menu click on `Models`.
-3. Click on the blue button `Deploy model`.
-4. Introduce the following deployment details:
+2. In the left menu, click `Models`.
+3. Click the blue `Deploy model` button.
+4. Enter the following deployment details:
 +
 - Model URI:
 +
@@ -57,7 +57,7 @@ quay.io/rhsysdeseng/modelcars:vllm-cpu
 7. Click Next.
 8. Click Deploy.
 
-This is how the `Review` section must look like:
+This is how the `Review` section should look:
 
 image:deploy-model-lab-1.png[Model Deploy Review]
 
@@ -65,11 +65,11 @@ The model will show up now in the list as `Saved to git`, now it's time for Open
 
 image:deploy-model-lab-2.png[Model Deploy List]
 
-While it reconciles, we can take a look to the git repository. Login as the student user in the git server. Once logged you will see an existing repo:
+While it reconciles, we can take a look at the Git repository. Log in as the `student` user in the Git server. Once logged in you will see an existing repo:
 
 image:deploy-model-lab-3.png[Git Repository]
 
-You can click on the repo name on the right to access the repo view. Once in the repo view, you can click the commit id to see what changes were done by the Cloud Admin Console to get this model deployed:
+You can click the repo name on the right to access the repo view. Once in the repo view, you can click the commit id to see what changes were done by the Cloud Provider Admin Console to get this model deployed:
 
 image:deploy-model-lab-4.png[Git Repository Commit]
 
@@ -77,9 +77,9 @@ The commit will show what files have been created/deleted/updated:
 
 image:deploy-model-lab-5.png[Git Repository Commit View]
 
-Now, let's go back to the Cloud Provider Admin console and let's deploy a second model:
+Now, let's go back to the Cloud Provider Admin Console and deploy a second model:
 
-Introduce the following deployment details:
+Enter the following deployment details:
 
 - Model URI:
 +
@@ -127,6 +127,6 @@ After a few minutes, we will get the two models running:
 
 image:deploy-model-lab-6.png[Models Deployed]
 
-Under availability it says `Pending - Awaiting subscription`. That's expected, we have deployed the models but haven't granted access to them yet. That what we will be doing in the next sections.
+Under availability it says `Pending - Awaiting subscription`. That's expected: we have deployed the models but haven't granted access to them yet. That's what we will be doing in the next sections.
 
 IMPORTANT: We used the UI to deploy the model, but this operation can also be done directly in the git repo or via the API. The UI is not exposing all the configuration parameters more advanced deployments might require, for such scenarios, using the API is the way to go.

@@ -1,4 +1,4 @@
-= Introduction to Red Hat OpenShift AI Multi-Cluster Inference
+= Introduction to Red Hat OpenShift AI Multicluster Inference
 include::_attributes.adoc[]
 :profile: ocp-ai-multicluster-inference
 
@@ -36,7 +36,7 @@ No customer arrives at a fully federated, sovereign AI Grid on day one. We fores
 The lab focuses on stage 2 to 3, based on OpenShift AI {ocp-ai-version}: A hub-and-spoke architecture for multi-cluster routing, model deployment onto a multi-cluster MaaS, and per-organization/per-user usage recording at the gateway.
 
 [#distributed-multicluster-inference-architecture]
-== Distributed Multi-Cluster Inference architecture
+== Distributed Multicluster Inference architecture
 
 The reference architecture separates **where requests enter** from **where inference runs**, connected by an AI Gateway layer.
 
@@ -69,7 +69,7 @@ An **inference cluster** is where models actually run. It hosts the **Praxis Pro
 
 Inference clusters can be heterogeneous (different GPU vendors/generations), different locations (central hall, edge site, sovereign enclave, partner DC), and can expose both **shared** models (available to many organizations) and **dedicated** models (restricted to a single customer; for example a `GPT-OSS (vLLM)` endpoint that only Customer B can access).
 
-NOTE: Bring your own model feature won't be available during the RHOAI 3.6 release, it's a feature expected for RHOAI 3.7.
+NOTE: The bring your own model (BYOM) feature won't be available in the RHOAI 3.6 release; it is expected in RHOAI 3.7.
 
 [#ai-gateways]
 === AI Gateways
@@ -89,13 +89,12 @@ client → AI Gateway (MaaS) → Praxis Edge/Consumer GW → (mTLS) → Praxis P
 3. **Praxis Provider Gateway**: A Praxis gateway that sits **in front of the inference servers (vLLM / llm-d)** on an inference cluster. It authenticates the calling Edge/Consumer peer, validates the selected candidate and route, and load-balances to an authorized local backend.
 
 [#multicluster-inference-routing]
-== Multi-Cluster Inference routing
+== Multicluster Inference routing
 
 The promise is **one endpoint**. Users never reason about clusters. Behind that endpoint, the platform chooses *where* each request runs based on signals such as model availability, load, KV-cache hits, latency, token cost, and geo location.
 
 [#why-multicluster-routing-is-hard]
-
-=== Why Multi-Cluster Routing is Hard
+=== Why Multicluster Routing is Hard
 
 Without a grid control plane, every gateway would need static, hand-maintained knowledge of every:
 
@@ -149,12 +148,11 @@ How Praxis grid addresses these challenges:
 |===
 
 [#where-does-glbs-fit]
-
-=== Where does Global LoadBalancer Service Fit?
+=== Where does the Global Load Balancing Service (GLBS) Fit?
 
 In distributed multi-cluster inference scenarios, external ingress to the platform uses **two independent routing decisions**:
 
-1. A **Global Load Balancing Service (GLBS)**: For example: a managed DNS, Anycast, or a global traffic manager. Owns the **stable public name** (i.e: `my-distributed-inference.example.com`), edge health checking, public traffic steering, and edge withdrawal. It selects *which entrypoint/edge* a client reaches (typically the nearest healthy one).
+1. A **Global Load Balancing Service (GLBS)**: For example: a managed DNS, Anycast, or a global traffic manager. Owns the **stable public name** (for example, `my-distributed-inference.example.com`), edge health checking, public traffic steering, and edge withdrawal. It selects *which entrypoint/edge* a client reaches (typically the nearest healthy one).
 2. **AI Grid Network (AGN) routing** (see xref:components-breakdown.adoc#AGN[AI Grid Networking]): Begins *after* a request reaches a regional AI gateway. The regional gateway authenticates and parses the request, then selects an eligible inference cluster to serve the request.
 
 A multi-cluster multi-region architecture looks like this:
@@ -167,7 +165,6 @@ GLBS and AGN are complementary, while GLBS handles **client → edge** availabil
 In the multi-region lab diagram this GLBS layer appears as the `AnyCast IP / DNS LB / HW/SW LB` box in front of the regional entrypoints.
 
 [#how-intelligent-routing-works]
-
 === How Intelligent Routing works
 
 The AGN selection is **the same shape as the llm-d Endpoint Picker (EPP), however picking clusters instead of pods**. On every request the gateway runs three stages against the latest load from every cluster:

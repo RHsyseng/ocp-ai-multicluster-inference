@@ -2,14 +2,14 @@
 include::_attributes.adoc[]
 :profile: ocp-ai-multicluster-inference
 
-It's time to provide access to the models to the different organizations we have onboarded. The plan is the following:
+It's time to provide the organizations we have onboarded with access to the models. The plan is the following:
 
-Wonka organization will get access to the two models we have deployed, they will get two access tier:
+The Wonka organization will get access to the two models we have deployed; they will get two access tiers:
 
 - operations: Sees the two models, can use up to 10k tokens/minute.
 - sales:  Sees only the facebook model, can use up to 1k tokens/minute.
 
-Stark organization will get access to only one model, the access tiers:
+The Stark organization will get access to only one model, with the following access tiers:
 
 - operations: 100k tokens/minute.
 - sales: 10k tokens/minute.
@@ -33,7 +33,7 @@ Stark organization will get access to only one model, the access tiers:
 * Token Rate Limits:
 +
 - Click `Add token limit` for the `facebook-opt-125m` model -> Configure `10000` tokens per `1` minute -> Click `Save`
-- Click `Add token limit` for the `tiny-randopm-llama` model -> Configure `10000` tokens per `1` minute -> Click `Save`
+- Click `Add token limit` for the `tiny-random-llama` model -> Configure `10000` tokens per `1` minute -> Click `Save`
 +
 4. Click `Create subscription`.
 
@@ -41,11 +41,11 @@ This is how it should look like:
 
 image:subs-wonka-0.png[Subscription Wonka Operations]
 
-Once created, you will get to the Subscriptions screen, the required files will be on the git repo (you can go check if you want), and the UI will update once the subscriptions have been sincronized to every ingress cluster.
+Once created, you will get to the Subscriptions screen, the required files will be in the Git repo (you can go check if you want), and the UI will update once the subscriptions have been synced to every entrypoint cluster.
 
 image:subs-wonka-1.png[Subscription Wonka Operations]
 
-Once the sub is synced:
+Once the subscription is synced:
 
 image:subs-wonka-2.png[Subscription Wonka Operations]
 
@@ -112,8 +112,8 @@ And next, the `sales` subscription:
 +
 3. Click `Create subscription`.
 
-When every subscription is synced to the ingress clusters, this is how the Cloud Provider Admin Console should look like:
+When every subscription is synced to the entrypoint clusters, this is how the Cloud Provider Admin Console should look:
 
 image:subs-view-0.png[Subscriptions]
 
-Now it's time to see how organizational users access these models.
+Now it's time to see how organization users access these models.

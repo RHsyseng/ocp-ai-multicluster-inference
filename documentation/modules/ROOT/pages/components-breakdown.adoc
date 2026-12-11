@@ -2,10 +2,10 @@
 include::_attributes.adoc[]
 :profile: ocp-ai-multicluster-inference
 
-Multicluster Inference is composed of multiple components, in this section we will describe each of them and what part they take into the overall solution.
+Multicluster Inference is composed of multiple components, in this section we will describe each of them and the role they play in the overall solution.
 
-- **AI Gateway**: The tenant-facing entrypoint. Publishes a single OpenAI-compatible endpoint and enforces the MaaS policy surface (authentication, authorization, rate limiting, and token metering). Envoy-based in RHOAI 3.6, moving to Praxis in RHOAI 3.7.
-- **AGN (AI Grid Network)**: The Praxis control plane that discovers sites, tracks inference provider availability across clusters, and publishes the routing state that the Praxis gateways route from.
+- **AI Gateway**: The tenant-facing entrypoint. Publishes a single OpenAI-compatible endpoint and enforces the MaaS policy surface (authentication, authorization, rate limiting, and token metering). Envoy-based in RHOAI 3.6, moving to Praxis in future RHOAI release.
+- **AGN (AI Grid Networking)**: The Praxis control plane that discovers sites, tracks inference provider availability across clusters, and publishes the routing state that the Praxis gateways route from.
 - **llm-d**: The distributed serving stack running on each inference cluster. It takes the "last mile" routing decision, picking the pod that serves the request.
 - **Metering**: Per-tenant and per-user usage recording performed at the gateway, used for showback/chargeback.
 

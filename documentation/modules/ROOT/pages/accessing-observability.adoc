@@ -2,7 +2,7 @@
 include::_attributes.adoc[]
 :profile: ocp-ai-multicluster-inference
 
-In this section we will access as the different users that we created as part of the organization onboarding, we will see how the different users see the observability metrics and what difference exists between what org admins and org users can / can't see.
+In this section we will log in as the different users we created as part of the organization onboarding, we will see the observability metrics each of them gets, and what difference exists between what org admins and org users can and cannot see.
 
 [#regular-user-observability]
 == Regular User Observability
@@ -32,11 +32,11 @@ The organizational admin can see their own data, plus the data from users from t
 4. Go to `Observability`, and select `24 hours` for the time period.
 5. By default you will see Willy's own usage:
 +
-image:observability-2.png[Observability filters]
+image:observability-2.png[Willy's own usage]
 +
 6. Make sure to change to `Usage` to see organizational usage:
 +
-image:observability-3.png[Observability filters]
+image:observability-3.png[Organizational usage]
 +
 7. Take your time to go over the different panels, also make sure you get familiar with the filters.
 
@@ -48,7 +48,7 @@ Now that we have seen what organizational admins and users can see in terms of o
 1. Access the Cloud Provider Admin Console (you can use the bookmark).
 2. On the left menu click on `Monitoring` and select `24 hours` for the time period:
 +
-image:observability-4.png[Observability filters]
+image:observability-4.png[Cloud Provider Admin monitoring]
 +
 3. Take your time to go over the different panels, also make sure you get familiar with the filters.
 

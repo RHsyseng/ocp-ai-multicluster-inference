@@ -26,7 +26,7 @@ Multicluster inference separates the administration of the serving-cluster fleet
 
 NOTE: Billing is out of scope for this release. The usage visibility described above is token/usage metering only; integration with metering and billing systems is planned for future releases.
 
-NOTE: Bring your own model (BYOM) is on the roadmap, however it won't be part of the RHOAI 3.6 release.
+NOTE: Bring your own model (BYOM) is on the roadmap, however, it won't be part of the RHOAI 3.6 release.
 
 [#persona-comparison]
 == Role comparison

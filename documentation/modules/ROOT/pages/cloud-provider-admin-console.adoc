@@ -2,7 +2,7 @@
 include::_attributes.adoc[]
 :profile: ocp-ai-multicluster-inference
 
-Let's start the hands-on exercises by accessing the `Cloud Provider Admin Console` (remember you can use the bookmark), once you access the UI you will get presented with a set of section, let's see what they offer.
+Let's start the hands-on exercises by accessing the `Cloud Provider Admin Console` (remember you can use the bookmark), once you access the UI you will get presented with a set of sections, let's see what they offer.
 
 [#ai-grid-section]
 == AI Grid Section
@@ -20,22 +20,22 @@ The AI Grid section shows where your grid clusters are located in a map. There a
 
 image:grid-section-2.png[AI Grid View]
 
-The monitoring section shows data for three different pilars:
+The monitoring section shows data for three different pillars:
 
 1. Cluster data: Metrics and graphs that show infrastructure health, performance and utilization (1).
 2. Models data: Metrics and graphs that show model deployment health, performance and utilization (2).
 3. Usage data: Metrics and graphs that show token usage across the grid (3).
 
-At this point we don't have much data here since the env is empty, we will get back to this section after we have deployed some models and some inference requests have been processed.
+At this point we don't have much data here since the environment is empty; we will get back to this section after we have deployed some models and some inference requests have been processed.
 
-IMPORTANT: Clusters aggregate metrics into the RHACM Hub cluster via Multicluster Observability (#TODO, add link). The dashboards we have here are opinionanted and nothing prevents you from creating your own dashboards with the aggregated metrics.
+IMPORTANT: Clusters aggregate metrics into the RHACM Hub cluster via Multicluster Observability. The dashboards we have here are opinionated and nothing prevents you from creating your own dashboards with the aggregated metrics.
 
 [#clusters-section]
 == Clusters Section
 
 image:grid-section-3.png[AI Grid View]
 
-The clusters section shows the clusters that are connected to our RHACM Hub and which role they have in the grid deployment. We can see we have two inference clusters (`inference-cluster1` and `inference-cluster2`) and one ingress cluster (`inference-entrypoint`).
+The clusters section shows the clusters that are connected to our RHACM Hub and which role they have in the grid deployment. We can see we have two inference clusters (`inference-cluster1` and `inference-cluster2`) and one entrypoint cluster (`inference-entrypoint`).
 
 In this same UI we can add/remove clusters from the grid via the three dots/plus symbol icons.
 
@@ -46,7 +46,7 @@ image:grid-section-3-2.png[AI Grid View]
 [#organizations-section]
 == Organizations Section
 
-In this section we will be able to connect external IdPs to our grid so costumers can connect to our platform by using their existing SSO infrastructure.
+In this section we will be able to connect external IdPs to our grid so customers can connect to our platform by using their existing SSO infrastructure.
 
 Once we add an organization, their users will be able to access the MaaS Customer Portal. At the same time, if we remove an organization, all their users will lose access to the platform.
 
