@@ -3,9 +3,7 @@ code:experimental:
 :ocp-clusters-version: v4.22
 :ocp-ai-version: v3.6
 :ocp-mc-mvp-version: v3.6
-
-
-
+:git-lab-repo: https://github.com/RHsyseng/ocp-ai-multicluster-inference
 
 
 

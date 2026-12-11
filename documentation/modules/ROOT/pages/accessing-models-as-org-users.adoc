@@ -1,0 +1,167 @@
+= Accessing Models as Org Users
+include::_attributes.adoc[]
+:profile: ocp-ai-multicluster-inference
+
+In this section we will access as the different users that we created as part of the organization onboarding, we will see how the different users see the models and what difference exists between what org admins and org users can / can't do.
+
+[#model-endpoints]
+== Model Endpoints
+
+Let's start by checking which models each user has access to, if you remember from the previous section we have the following models published and with this access enabled:
+
+- Wonka's `operations` users (willy) can see `facebook-opt-125m` and `tiny-random-llama` models.
+- Wonka's `sales` users (charlie) can see `facebook-opt-125m` model.
+- Stark's `operations` (tony) and `sales` (jarvis) users can see `facebook-opt-125m`.
+
+First, we will be accessing with `Charlie` from the Wonka's organization:
+
+1. Access the MaaS Customer Portal (you can use the bookmark).
+2. You will get presented with the following login screen:
++
+image:access-models-0.png[MaaS Customer Portal SSO login]
++
+3. Enter Charlie's email (`charlie@wonka.com`) and click `Sign in`.
+4. You will get redirected to Wonka's IdP, enter Charlie's credentials (`charlie/charlie123`).
++
+image:access-models-1.png[MaaS Customer Portal SSO login]
++
+5. Once we're in, we will see only one model:
++
+image:access-models-2.png[Charlie's model endpoints]
++
+6. Logout as Charlie (click on your username on the top right corner):
++
+image:access-models-3.png[Charlie's logout]
+
+Now, we can see what `Willy` from the operations group can see:
+
+1. Access the MaaS Customer Portal (you can use the bookmark).
+2. Enter Willy's email (`willy@wonka.com`) and click `Sign in`.
+3. Enter Willy's credentials (`willy/willy123`) to login using Wonka's IdP.
+4. Once we're in, we will see the two models:
++
+image:access-models-4.png[Willy's model endpoints]
++
+5. Logout as Willy.
+
+Now repeat the operation for the users in the Stark organization.
+
+1. Login as `Tony` (tony@stark.com - tony/tony123) and as `Jarvis` (jarvis@stark.com - jarvis/jarvis123) you will see the same model endpoints.
+2. Tony:
++
+image:access-models-5.png[Tonys's model endpoints]
++
+3. Jarvis:
++
+image:access-models-6.png[Jarvis's model endpoints]
+
+[#creating-api-keys]
+== Creating API Keys
+
+Users need to create API keys to be able to access models, in this section we will create the required API keys that will be used for the next sections.
+
+You should be logged in as `Jarvis` if you have been following the previous section, if not, access the Customer Portal UI and login as Jarvis.
+
+1. Once logged, click on `API keys` in the left menu.
+2. Then click the blue `Create API Key` button:
++
+image:access-models-7.png[Jarvis API Key]
++
+3. Fill the details as follows:
++
+- Name: `jarvis-lab-key`
+- Description: `Leave it empty`
+- Subscription: Choose `stark-sales`
+- Expiration: Choose `Use max value of 90 days`
++
+image:access-models-8.png[Jarvis API Key creation]
++
+4. Click `Create API key`.
+5. Once created, you get this screen:
++
+image:access-models-9.png[Jarvis API Key creation]
++
+6. Copy the key to a safe location, you won't be able to get it back, we will be using it later.
+7. The key shows up in the UI:
++
+image:access-models-10.png[Jarvis API Keys]
+
+We are going to repeat this operation for all users.
+
+1. Create an API key for `Tony`.
+2. When you login as `Tony`, if you go to `API Keys` section, this is what you will see:
++
+image:access-models-11.png[Tony API Keys]
++
+3. Tony can see API keys from users within the Stark organization because Tony is an organization admin, and as such, can revoke other user keys (i.e: key gets compromised).
+4. From the UI, create an API key for the following users and save them safely:
++
+- Tony -> Name: `tony-lab-key`, Subscription: `stark-operations`, Expiration: `Use max value of 90 days`
+- Willy -> Name: `willy-lab-key`, Subscription: `wonka-operations`, Expiration: `Use max value of 90 days`
+- Charlie -> Name: `willy-lab-key`, Subscription: `wonka-sales`, Expiration: `Use max value of 90 days`
+
+[#inference-requests]
+== Inference Requests
+
+Now that we have the different API keys, we can see how we can make inference requests to the grid. First, let's see how we discover the grid inference endpoint as a user.
+
+1. Login as `Charlie` in the MaaS Customer Portal.
+2. Go to `Model endpoints` and click on `View` under access details:
++
+image:access-models-12.png[Charlie endpoint view]
++
+3. You will get presented with the access details:
++
+IMPORTANT: There is a bug in this early release that makes the internal endpoint appear as the `Base URL` in the access details. It's fixed in the next release.
++
+image:access-models-13.png[Charlie endpoint view]
++
+4. This screen has all the information you need to access the model, for this lab we will be using a dedicated chat app to interact with the grid.
+
+Let's start by doing some requests as `Charlie`.
+
+1. Access the Distributed Inference Chat Web App (you can use the bookmark).
+2. You will get presented with the following screen:
++
+image:access-models-14.png[Distributed Inference Chat Web App]
++
+3. The `Gateway` endpoint has been pre-filled for you, this is the right value which was not showing correctly in the previous section `https://maas.apps.inference-entrypoint.grid.lab`.
+4. Add Charlie's API key in the `Bearer token` section:
++
+image:access-models-15.png[Api Key input]
++
+5. Once you add the API key, the app will discover available models. Remember Charlie can only see the facebook model.
+6. Type whatever you want in the chat box, the model will answer (may take a bit):
++
+IMPORTANT: We're running the models on CPU, and those are really small models. Don't expect anything but giberish output.
++
+image:access-models-16.png[Model]
++
+7. If you keep texting the model, the chat UI will show which inference cluster is answering. If you run out of tokens, the UI will show that you have been rate-limited.
++
+NOTE: Each session should stick to the same cluster to benefinit from kv-cache being pre-computed there. Try to start a few different chats and you will see how grid sends requests to the different inference clusters (providing the model is deployed in more than one site).
+
+Now that you know how to get access to models, make sure to run some requests with the different API keys we generated. We want to use all of them so we can see metrics in the future.
+
+1. Make inference requests as `Willy`, `Tony` and `Jarvis`.
+
+IMPORTANT: When using `Willy`, make sure you make requests to both `facebook-opt-125m`, and `tiny-random-llama` models.
+
+[#revoking-api-keys]
+== Revoking API Keys
+
+Let's see how we can revoke an API Key for one of the users from our organization.
+
+1. Access the MaaS Customer Portal (you can use the bookmark).
+2. Enter Willy's email (`willy@wonka.com`) and click `Sign in`.
+3. Enter Willy's credentials (`willy/willy123`) to login using Wonka's IdP.
+4. Go to `API keys`, and revoke Charlie's key:
++
+image:access-models-17.png[Revoke Key]
++
+5. Access the Distributed Inference Chat Web App (you can use the bookmark).
+6. Configure Charlie's key and you will see you cannot longer make requests:
++
+image:access-models-18.png[Revoke Key]
+
+This is how organization admins can revoke keys. In the next section we will review which metrics can be seen by organization users and admins.

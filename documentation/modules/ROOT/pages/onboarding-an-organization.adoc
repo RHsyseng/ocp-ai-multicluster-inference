@@ -1,0 +1,190 @@
+= Onboarding an Organization
+include::_attributes.adoc[]
+:profile: ocp-ai-multicluster-inference
+
+We have the models deployed, but before we can provide access to them, we need to onboard different organizations. In this section we will be onboarding two organizations.
+
+[#onboarding-wonka-org]
+== Onboarding Wonka Organization
+
+Let's start by accessing the IDP Onboarding WebAPP (remember you can use the bookmark). You will get presented with the following screen:
+
+image:idp-onboard-1.png[IDP Onboard WebApp]
+
+We will be using this app to onboard organizations, under the hood, the app is connecting to a Keycloak server and making the required configurations. In a real scenario, the cloud provider admin and the organization admin need to work together to configure the brokerage between the two systems.
+
+Once you're in the WebApp, fill the fields as follows:
+
+- Organization: `wonka`
+- Email domain: `wonka.com`
+- Custom groups: `sales` and `operations`
+- Users:
++
+* Role: `Admin`
+* Username: `willy`
+* First Name: `Willy`
+* Last Name: `Wonka`
+* Password: `willy123`
+* Custom Groups: `operations`
++
+* Role: `User`
+* Username: `charlie`
+* First Name: `Charlie`
+* Last Name: `Bucket`
+* Password: `charlie123`
+* Custom Groups: `sales`
+
+This is how it should look like:
+
+image:idp-onboard-2.png[IDP Onboard WebApp]
+
+Once you're done, click `Onboard`.
+
+When the onboard operation finishes, the web app will output the relevant configs that need to be configured in the Cloud Provider Admin console.
+
+image:idp-onboard-3.png[IDP Onboard WebApp 2]
+
+Now, we need to go back to the Cloud Provider Admin Console and go to the `Organizations` section.
+
+1. Click on `Create organization`.
+2. Name:
++
+[.console-input]
+[source,input,subs="attributes+,+macros"]
+-----
+wonka
+-----
++
+3. Domain 1:
++
+[.console-input]
+[source,input,subs="attributes+,+macros"]
+-----
+wonka.com
+-----
++
+4. Click `Next`.
+5. Identity provider name:
++
+[.console-input]
+[source,input,subs="attributes+,+macros"]
+-----
+Wonka
+-----
++
+6. Description: `Leave empty`
+7. Client ID:
++
+[.console-input]
+[source,input,subs="attributes+,+macros"]
+-----
+saas-broker
+-----
++
+8. Client secret reference:
++
+[.console-input]
+[source,input,subs="attributes+,+macros"]
+-----
+wonka-idp
+-----
+9. Issuer:
++
+[.console-input]
+[source,input,subs="attributes+,+macros"]
+-----
+https://keycloak-maas-db.apps.hub.grid.lab/realms/wonka-idp
+-----
++
+10. Default scopes:
++
+[.console-input]
+[source,input,subs="attributes+,+macros"]
+-----
+openid email profile
+-----
++
+11. Authorization URL:
++
+[.console-input]
+[source,input,subs="attributes+,+macros"]
+-----
+https://keycloak-maas-db.apps.hub.grid.lab/realms/wonka-idp/protocol/openid-connect/auth
+-----
++
+12. Token URL:
++
+[.console-input]
+[source,input,subs="attributes+,+macros"]
+-----
+https://keycloak-maas-db.apps.hub.grid.lab/realms/wonka-idp/protocol/openid-connect/token
+-----
++
+13. User info URL:
++
+[.console-input]
+[source,input,subs="attributes+,+macros"]
+-----
+https://keycloak-maas-db.apps.hub.grid.lab/realms/wonka-idp/protocol/openid-connect/userinfo
+-----
++
+14. JSON Web Key Set (JWKS) URL:
++
+[.console-input]
+[source,input,subs="attributes+,+macros"]
+-----
+https://keycloak-maas-db.apps.hub.grid.lab/realms/wonka-idp/protocol/openid-connect/certs
+-----
++
+15. Logout URL:
++
+[.console-input]
+[source,input,subs="attributes+,+macros"]
+-----
+https://keycloak-maas-db.apps.hub.grid.lab/realms/wonka-idp/protocol/openid-connect/logout
+-----
++
+16. Click `Next`.
+17. Click `Create organization`.
+
+This is how the review should look like:
+
+image:org-onboard-1.png[Org Onboard Review]
+
+Once we click create, the organization will show up in the console:
+
+image:org-onboard-2.png[Org Onboard Review]
+
+[#onboarding-stark-org]
+== Onboarding Stark Organization
+
+Same as we did with Wonka org, this time with Stark. Here the relevant settings:
+
+Go to the IDP Onboard webapp and fill the details as follows:
+
+- Organization: `stark`
+- Email domain: `stark.com`
+- Custom groups: `sales` and `operations`
+- Users:
++
+* Role: `Admin`
+* Username: `tony`
+* First Name: `Tony`
+* Last Name: `Stark`
+* Password: `tony123`
+* Custom Groups: `operations`
++
+* Role: `User`
+* Username: `jarvis`
+* First Name: `Jarvis`
+* Last Name: `AI`
+* Password: `jarvis123`
+* Custom Groups: `sales`
+
+After the webapp onboards the organization, go to the Cloud Provider Admin Console and enroll this new org under Organizations as we did with Wonka.
+
+This is how the review should look like:
+
+image:org-onboard-3.png[Org Onboard Review]
+
+With the two organizations onboarded, now it's time to expose models to them.

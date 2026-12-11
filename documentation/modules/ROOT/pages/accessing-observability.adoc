@@ -1,0 +1,55 @@
+= Accessing Observability
+include::_attributes.adoc[]
+:profile: ocp-ai-multicluster-inference
+
+In this section we will access as the different users that we created as part of the organization onboarding, we will see how the different users see the observability metrics and what difference exists between what org admins and org users can / can't see.
+
+[#regular-user-observability]
+== Regular User Observability
+
+We will start by checking what a regular user can see in terms of observability, let's start by login as `Charlie` from the Wonka organization.
+
+1. Access the MaaS Customer Portal (you can use the bookmark).
+2. Enter Charlie's email (`charlie@wonka.com`) and click `Sign in`.
+3. Enter Charlie's credentials (`charlie/charlie123`) to login using Wonka's IdP.
+4. Go to `Observability`, and select `24 hours` for the time period:
++
+image:observability-0.png[Observability]
++
+5. You will get presented with a dashboard that reports your usage.
+6. Take your time to go over the different panels, also make sure you get familiar with the filters:
++
+image:observability-1.png[Observability filters]
+
+[#org-admin-user-observability]
+== Org Admin User Observability
+
+The organizational admin can see their own data, plus the data from users from their org.
+
+1. Access the MaaS Customer Portal (you can use the bookmark).
+2. Enter Willy's email (`willy@wonka.com`) and click `Sign in`.
+3. Enter Willy's credentials (`willy/willy123`) to login using Wonka's IdP.
+4. Go to `Observability`, and select `24 hours` for the time period.
+5. By default you will see Willy's own usage:
++
+image:observability-2.png[Observability filters]
++
+6. Make sure to change to `Usage` to see organizational usage:
++
+image:observability-3.png[Observability filters]
++
+7. Take your time to go over the different panels, also make sure you get familiar with the filters.
+
+[#cloud-provider-admin-observability]
+== Cloud Provider Admin Observability
+
+Now that we have seen what organizational admins and users can see in terms of observability, let's check what the Cloud Provider Admin can see.
+
+1. Access the Cloud Provider Admin Console (you can use the bookmark).
+2. On the left menu click on `Monitoring` and select `24 hours` for the time period:
++
+image:observability-4.png[Observability filters]
++
+3. Take your time to go over the different panels, also make sure you get familiar with the filters.
+
+Once you're done checking, you can move to the next section.

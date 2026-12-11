@@ -1,0 +1,119 @@
+= Managing Model Subscriptions
+include::_attributes.adoc[]
+:profile: ocp-ai-multicluster-inference
+
+It's time to provide access to the models to the different organizations we have onboarded. The plan is the following:
+
+Wonka organization will get access to the two models we have deployed, they will get two access tier:
+
+- operations: Sees the two models, can use up to 10k tokens/minute.
+- sales:  Sees only the facebook model, can use up to 1k tokens/minute.
+
+Stark organization will get access to only one model, the access tiers:
+
+- operations: 100k tokens/minute.
+- sales: 10k tokens/minute.
+
+[#wonka-subscriptions]
+== Wonka Subscriptions
+
+1. Access the Cloud Provider Admin Console and go to the `Subscription` sections.
+2. Click `Create subscription`.
+3. Fill the details as follows:
++
+* Name: `wonka-operations`
+* Description: `Leave it empty`
+* Organization: `Wonka`
+* Priority: `Leave it default`
+* Groups: `operations`
+* Models:
++
+- Click `Add models` -> Choose `facebook-opt-125m` and `tiny-random-llama` models -> Click `Add`
++
+* Token Rate Limits:
++
+- Click `Add token limit` for the `facebook-opt-125m` model -> Configure `10000` tokens per `1` minute -> Click `Save`
+- Click `Add token limit` for the `tiny-randopm-llama` model -> Configure `10000` tokens per `1` minute -> Click `Save`
++
+4. Click `Create subscription`.
+
+This is how it should look like:
+
+image:subs-wonka-0.png[Subscription Wonka Operations]
+
+Once created, you will get to the Subscriptions screen, the required files will be on the git repo (you can go check if you want), and the UI will update once the subscriptions have been sincronized to every ingress cluster.
+
+image:subs-wonka-1.png[Subscription Wonka Operations]
+
+Once the sub is synced:
+
+image:subs-wonka-2.png[Subscription Wonka Operations]
+
+Next, let's create the subscription for the `sales` group within the `Wonka` organization with the following data:
+
+1. Click `Create subscription`.
+2. Fill the details as follows:
++
+* Name: `wonka-sales`
+* Description: `Leave it empty`
+* Organization: `Wonka`
+* Priority: `Leave it default`
+* Groups: `sales`
+* Models:
++
+- Click `Add models` -> Choose only `facebook-opt-125m` model -> Click `Add`
++
+* Token Rate Limits:
++
+- Click `Add token limit` for the `facebook-opt-125m` model -> Configure `1000` tokens per `1` minute -> Click `Save`
++
+3. Click `Create subscription`.
+
+[#stark-subscriptions]
+== Stark Subscriptions
+
+Now it's time to create the subscriptions for the Stark organization, first we will create the `operations` one:
+
+1. Click `Create subscription`.
+2. Fill the details as follows:
++
+* Name: `stark-operations`
+* Description: `Leave it empty`
+* Organization: `Stark`
+* Priority: `Leave it default`
+* Groups: `operations`
+* Models:
++
+- Click `Add models` -> Choose only `facebook-opt-125m` model -> Click `Add`
++
+* Token Rate Limits:
++
+- Click `Add token limit` for the `facebook-opt-125m` model -> Configure `100000` tokens per `1` minute -> Click `Save`
++
+3. Click `Create subscription`.
+
+And next, the `sales` subscription:
+
+1. Click `Create subscription`.
+2. Fill the details as follows:
++
+* Name: `stark-sales`
+* Description: `Leave it empty`
+* Organization: `Stark`
+* Priority: `Leave it default`
+* Groups: `sales`
+* Models:
++
+- Click `Add models` -> Choose only `facebook-opt-125m` model -> Click `Add`
++
+* Token Rate Limits:
++
+- Click `Add token limit` for the `facebook-opt-125m` model -> Configure `10000` tokens per `1` minute -> Click `Save`
++
+3. Click `Create subscription`.
+
+When every subscription is synced to the ingress clusters, this is how the Cloud Provider Admin Console should look like:
+
+image:subs-view-0.png[Subscriptions]
+
+Now it's time to see how organizational users access these models.

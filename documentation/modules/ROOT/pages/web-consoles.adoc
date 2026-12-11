@@ -1,0 +1,42 @@
+= Web Consoles
+include::_attributes.adoc[]
+:profile: ocp-ai-multicluster-inference
+
+The solution provides two new web consoles:
+
+[#cloud-provider-admin-console]
+== Cloud Provider Admin Console
+
+An admistration console targeting cloud provider administrators, the ones in charge of the AI Grid infrastructure and onboarding customers into it.
+
+From this console, cloud provider admins can:
+
+- View clusters / models that are part of the grid deployment.
+- Monitor the grid infrastructure:
++
+* View cluster metrics.
+* View models metrics.
+* View grid usage.
++
+- Add/Remove clusters from the grid.
+- Onboard organizations into the grid.
+- Deploy/Manage models across the grid.
+- Subscribe organizations to models.
+
+[#maas-customer-portal]
+== MaaS Customer portal
+
+A customer-facing portal for the different customers to log with their IdP and get access to the models they've got access in the grid.
+
+From this console, customers can:
+
+- View the models they can use from the grid and the endpoint publishing them.
+- Mint their own API keys to get access to such models.
+- View their own token usage.
+
+This portal supports two different roles for users accessing it:
+
+- Organizational User: Can view data related to themselves and can mint/revoke their own API keys only.
+- Organizational Admin: Can view all the data from their organization and revoke API keys from users withing their org.
+
+## TODO ADD IMAGES WHEN WE HAVE STUFF

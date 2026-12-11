@@ -1,13 +1,34 @@
 = Closing Thoughts
 include::_attributes.adoc[]
-:profile: 5g-ran-lab
+:profile: ocp-ai-multicluster-inference
 
-In conclusion, deploying OpenShift for 5G RAN RDS deployments via GitOps using the ZTP workflow is a powerful and efficient way to manage infrastructure in large telco environments.
+In conclusion, distributed inference through Red Hat OpenShift AI is a powerful way to turn a fleet of clusters into a single, governed inference service: one stable endpoint, one set of policies, and one source of usage truth, no matter where the GPUs actually live. Instead of managing every cluster as its own island, the AI Grid acts as the connective tissue that lets a service provider operate, monetize, and observe distributed GPU capacity as one product.
 
-Through this lab, we have learned how the ZTP workflow helps us to deploy SNO clusters at scale by using OpenShift, RHACM, and Argo CD. All of this, while leveraging GitOps methodologies.
+[#what-we-covered]
+== What We Covered
 
-// In addition, we have learned how to integrate AAP automation with this workflow, adding automated imperative configuration when needed.
+Through this lab, we have walked the full journey from concepts to operations:
 
-One topic that we didn't cover is the {cluster-compare-tool-link}[Cluster Compare Tool], with this tool you can verify that a cluster has been configured according to the {rds-link}[Reference Design Specification]. We encourage you to take a look and even run the tool against one of the SNOs you deployed in this lab.
+- We explored the xref:mci-intro.adoc[distributed multi-cluster inference architecture]: entrypoint clusters where client traffic arrives, inference clusters where models actually run, and the AI Gateway layer that connects the two, including how intelligent routing works and how the KV cache is kept warm.
+- We broke down the xref:components-breakdown.adoc[control plane components] (MaaS, metering, and the Customer Portal) and the data plane components (AI Grid Networking, llm-d, and vLLM).
+- We reviewed the xref:personas.adoc[personas] involved, the xref:identity-management.adoc[identity management] model (tenant onboarding, external IdP integration, API keys, and the breakglass account), and the xref:tenancy-model.adoc[tenancy model] based on subscriptions and entitlements.
+- As the Cloud Provider Admin, we xref:deploying-models-into-the-grid.adoc[deployed models into the grid] (`facebook-opt-125m` and `tiny-random-llama`) and exposed them as shared services.
+- We xref:onboarding-an-organization.adoc[onboarded organizations] (Wonka and Stark) and their users.
+- We xref:managing-model-subscriptions.adoc[managed model subscriptions], controlling which models each organization and group can access, along with their token rate limits.
+- As organization users, we xref:accessing-models-as-org-users.adoc[consumed models] through a single, stable endpoint from real workloads.
+- Finally, we used the xref:accessing-observability.adoc[observability dashboards] to monitor usage, routing decisions, and platform health from three different points of view: the organization user, the organization admin, and the Cloud Provider Admin.
 
-We hope you enjoyed this lab, we are open to suggestions/feedback/contributions via pull requests.
+[#what-we-didnt-cover]
+== What We Didn't Cover
+
+Some topics were out of scope for this lab, but are worth exploring on your own:
+
+- A multi-region setup with a Global LoadBalancer Service (GLBS) in front of several entrypoint clusters. In this lab we ran a single entrypoint, but the same model extends naturally to one entrypoint per region.
+- Dedicated model deployments restricted to a single organization, as opposed to the shared models we deployed here (coming in future releases).
+- Extending metering beyond token consumption to GPU-hours based chargeback, and integrating that data with billing systems (coming in future releases).
+- Agentic workloads and MCP tool routing at the gateway, where the request target is a tool rather than a model.
+
+[#feedback]
+== Feedback and Contributions
+
+We hope you enjoyed this lab. We are open to suggestions, feedback, and contributions via pull requests/issues on the {git-lab-repo}[laboratory repository].

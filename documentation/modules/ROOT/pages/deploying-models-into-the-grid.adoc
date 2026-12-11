@@ -1,0 +1,132 @@
+= Deploying Models into the grid
+include::_attributes.adoc[]
+:profile: ocp-ai-multicluster-inference
+
+Now that we have seen the different Cloud Provider Admin console sections, let's get started by deploying two models.
+
+[#deploying-models]
+== Deploying models
+
+We can deploy models using HuggingFace handlers (hf://org/model), Model Car (oci://model-image), S3 Buckets (s3://bucket/model), and PVCs (pvc://pvc-name)
+
+1. Access the Cloud Provider Admin Console.
+2. On the left menu click on `Models`.
+3. Click on the blue button `Deploy model`.
+4. Introduce the following deployment details:
++
+- Model URI:
++
+[.console-input]
+[source,input,subs="attributes+,+macros"]
+-----
+oci://quay.io/rhsysdeseng/modelcars:opt-125m
+-----
++
+- Model name:
++
+[.console-input]
+[source,input,subs="attributes+,+macros"]
+-----
+facebook-opt-125m
+-----
++
+- Description: `Leave empty`
+- Hardware: `CPU only`
+- Runtime image:
++
+[.console-input]
+[source,input,subs="attributes+,+macros"]
+-----
+quay.io/rhsysdeseng/modelcars:vllm-cpu
+-----
++
+- Replicas: `1`
+- CPU: `2`
+- Memory: `4Gi`
+- Advanced Settings -> Additional runtime arguments:
++
+[.console-input]
+[source,input,subs="attributes+,+macros"]
+-----
+--chat-template=template_chatml.jinja
+--override-generation-config.max_new_tokens=64
+-----
++
+5. Click Next.
+6. Clusters: `Select inference-cluster1 and inference-cluster2`.
+7. Click Next.
+8. Click Deploy.
+
+This is how the `Review` section must look like:
+
+image:deploy-model-lab-1.png[Model Deploy Review]
+
+The model will show up now in the list as `Saved to git`, now it's time for OpenShift GitOps to reconcile the state and get the model running on the different sites. For now this is what we see in the console:
+
+image:deploy-model-lab-2.png[Model Deploy List]
+
+While it reconciles, we can take a look to the git repository. Login as the student user in the git server. Once logged you will see an existing repo:
+
+image:deploy-model-lab-3.png[Git Repository]
+
+You can click on the repo name on the right to access the repo view. Once in the repo view, you can click the commit id to see what changes were done by the Cloud Admin Console to get this model deployed:
+
+image:deploy-model-lab-4.png[Git Repository Commit]
+
+The commit will show what files have been created/deleted/updated:
+
+image:deploy-model-lab-5.png[Git Repository Commit View]
+
+Now, let's go back to the Cloud Provider Admin console and let's deploy a second model:
+
+Introduce the following deployment details:
+
+- Model URI:
++
+[.console-input]
+[source,input,subs="attributes+,+macros"]
+-----
+oci://quay.io/rhsysdeseng/modelcars:tiny-random-llama
+-----
++
+- Model name:
++
+[.console-input]
+[source,input,subs="attributes+,+macros"]
+-----
+tiny-random-llama
+-----
++
+- Description: `Leave empty`
+- Hardware: `CPU only`
+- Runtime image:
++
+[.console-input]
+[source,input,subs="attributes+,+macros"]
+-----
+quay.io/rhsysdeseng/modelcars:vllm-cpu
+-----
++
+- Replicas: `1`
+- CPU: `2`
+- Memory: `4Gi`
+- Advanced Settings -> Additional runtime arguments:
++
+[.console-input]
+[source,input,subs="attributes+,+macros"]
+-----
+--dtype float16
+--override-generation-config.max_new_tokens=64
+-----
++
+- Clusters: `Select inference-cluster1 only`.
+
+NOTE: It can take up to 5 minutes for the models to start deploying and up to 10 minutes for the models to be running.
+
+After a few minutes, we will get the two models running:
+
+image:deploy-model-lab-6.png[Models Deployed]
+
+Under availability it says `Pending - Awaiting subscription`. That's expected, we have deployed the models but haven't granted access to them yet. That what we will be doing in the next sections.
+
+IMPORTANT: We used the UI to deploy the model, but this operation can also be done directly in the git repo or via the API. The UI is not exposing all the configuration parameters more advanced deployments might require, for such scenarios, using the API is the way to go.

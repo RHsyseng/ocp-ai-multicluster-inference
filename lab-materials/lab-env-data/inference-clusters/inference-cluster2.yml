@@ -7,8 +7,8 @@ domain: grid.lab
 disconnected: false
 disk_size: 120
 extra_disks: [120]
-memory: 34000
-numcpus: 32
+memory: 40000
+numcpus: 40
 ctlplanes: 1
 workers: 0
 sno_vm: true
