@@ -1,0 +1,731 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Onboarding an Organization :: LAB - OCP AI Multicluster Inference</title>
+    <link rel="canonical" href="https://labs.sysdeseng.com/3.6/onboarding-an-organization.html">
+    <link rel="prev" href="deploying-models-into-the-grid.html">
+    <link rel="next" href="managing-model-subscriptions.html">
+    <meta name="generator" content="Antora 3.0.0">
+    <link rel="stylesheet" href="../_/css/site.css">
+  </head>
+  <body class="article">
+<header class="header">
+  <nav class="navbar">
+    <div class="navbar-brand">
+      <a class="navbar-item" href="https://www.redhat.com/en/solutions/telecommunications" target="_blank"><img src="../_/img/Logo-Red_Hat-A-Reverse-RGB.png" height="40px" alt="Red Hat Telco Solutions"></a>
+      <a class="navbar-item" style="font-size: 24px; color: white" href="https://labs.sysdeseng.com">LAB - OCP AI Multicluster Inference</a>
+      <button class="navbar-burger" data-target="topbar-nav">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+    </div>
+    <div id="topbar-nav" class="navbar-menu">
+      <div class="navbar-end">
+        <a class="navbar-item" href="https://developers.redhat.com/ebooks/" target="_blank">Books</a>
+        <div class="navbar-item has-dropdown is-hoverable">
+          <a class="navbar-link" href="#">More Tutorials</a>
+          <div class="navbar-dropdown">
+            <a class="navbar-item" href="https://redhat-developer-demos.github.io/kubernetes-tutorial/" target="_blank">Kubernetes</a>
+            <a class="navbar-item" href="https://redhat-developer-demos.github.io/istio-tutorial/" target="_blank">Istio</a>
+            <a class="navbar-item" href="https://redhat-developer-demos.github.io/quarkus-tutorial/" target="_blank">Quarkus</a>
+            <a class="navbar-item" href="https://redhat-developer-demos.github.io/knative-tutorial/" target="_blank">Knative</a>
+            <a class="navbar-item" href="https://redhat-developer-demos.github.io/tekton-tutorial/" target="_blank">Tekton</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </nav>
+</header>
+<div class="body">
+<div class="nav-container" data-component="3.6" data-version="">
+  <aside class="nav">
+    <div class="panels">
+<div class="nav-panel-menu is-active" data-panel="menu">
+  <nav class="nav-menu">
+    <h3 class="title"><a href="welcome.html"></a></h3>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="0">
+<ul class="nav-list">
+  <li class="nav-item" data-depth="1">
+    <button class="nav-item-toggle"></button>
+    <a class="nav-link" href="welcome.html">Welcome</a>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="welcome.html#ocp-ai-multicluster-inference-lab">Lab Introduction</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <button class="nav-item-toggle"></button>
+    <a class="nav-link" href="welcome.html#showroom-intro">Introduction to the Showroom Environment</a>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="welcome.html#resizing-sections">Resizing App Sections</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="welcome.html#web-browser">Web Browser</a>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="welcome.html#current-contributors">Current Contributors</a>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <button class="nav-item-toggle"></button>
+    <a class="nav-link" href="introduction.html">Introduction</a>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="introduction.html#lab-aim">Who Is This Lab Aimed At?</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="introduction.html#what-you-will-achieve">What You Will Achieve</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="introduction.html#lab-software-versions">Lab Software Versions</a>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <a class="nav-link" href="acronyms.html">Acronyms used in the lab</a>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <button class="nav-item-toggle"></button>
+    <a class="nav-link" href="mci-intro.html">Introduction to Red Hat OpenShift AI Multicluster Inference</a>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="mci-intro.html#service-provider-pov">Service Provider PoV</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="mci-intro.html#journey-to-multicluster-inference">The Journey to Multicluster Inference</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="mci-intro.html#distributed-multicluster-inference-architecture">Distributed Multicluster Inference architecture</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="mci-intro.html#inference-entrypoint-clusters">Inference Entrypoint Clusters</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="mci-intro.html#inference-clusters">Inference Clusters</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="mci-intro.html#ai-gateways">AI Gateways</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <button class="nav-item-toggle"></button>
+    <a class="nav-link" href="mci-intro.html#multicluster-inference-routing">Multicluster Inference routing</a>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="mci-intro.html#why-multicluster-routing-is-hard">Why Multicluster Routing is Hard</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="mci-intro.html#where-does-glbs-fit">Where does Global LoadBalancer Service Fit?</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <button class="nav-item-toggle"></button>
+    <a class="nav-link" href="mci-intro.html#how-intelligent-routing-works">How Intelligent Routing works</a>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="4">
+    <a class="nav-link" href="mci-intro.html#keeping-the-kv-cache-warm">Keeping the KV Cache Warm</a>
+  </li>
+  <li class="nav-item" data-depth="4">
+    <a class="nav-link" href="mci-intro.html#learning-the-grid-capacity">Learning the Grid Capacity</a>
+  </li>
+</ul>
+  </li>
+</ul>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <button class="nav-item-toggle"></button>
+    <a class="nav-link" href="components-breakdown.html">Components Breakdown</a>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="2">
+    <button class="nav-item-toggle"></button>
+    <a class="nav-link" href="components-breakdown.html#control-plane-components">Control Plane Components</a>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="components-breakdown.html#models-as-a-service">MaaS (Models as a Service)</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="components-breakdown.html#metering">Metering</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="components-breakdown.html#customer-portal-ui">Customer Portal UI</a>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <button class="nav-item-toggle"></button>
+    <a class="nav-link" href="components-breakdown.html#data-plane-components">Data Plane Components</a>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="3">
+    <button class="nav-item-toggle"></button>
+    <a class="nav-link" href="components-breakdown.html#AGN">AI Grid Networking</a>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="4">
+    <a class="nav-link" href="components-breakdown.html#agn-sites">Provider and Consumer Sites</a>
+  </li>
+  <li class="nav-item" data-depth="4">
+    <a class="nav-link" href="components-breakdown.html#agn-swim">SWIM Membership and Gossip</a>
+  </li>
+  <li class="nav-item" data-depth="4">
+    <a class="nav-link" href="components-breakdown.html#agn-overlay">Routing Overlay and Candidates</a>
+  </li>
+  <li class="nav-item" data-depth="4">
+    <a class="nav-link" href="components-breakdown.html#agn-pki">Grid PKI</a>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="components-breakdown.html#llm-d">llm-d</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="components-breakdown.html#vllm">vLLM</a>
+  </li>
+</ul>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <button class="nav-item-toggle"></button>
+    <a class="nav-link" href="personas.html">Personas</a>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="personas.html#persona-roles">Roles</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="personas.html#persona-comparison">Role comparison</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="personas.html#org-admin-boundary">What an Organization Admin can and cannot do</a>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <button class="nav-item-toggle"></button>
+    <a class="nav-link" href="identity-management.html">Identity Management</a>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="2">
+    <button class="nav-item-toggle"></button>
+    <a class="nav-link" href="identity-management.html#tenant-identity-onboarding">Organization onboarding and identity integration</a>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="identity-management.html#breakglass">The breakglass account</a>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="identity-management.html#identity-sign-in-keys">Sign-in and API keys</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="identity-management.html#identity-auth-layers">Authentication layers</a>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <button class="nav-item-toggle"></button>
+    <a class="nav-link" href="tenancy-model.html">Tenancy Model</a>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="tenancy-model.html#tenancy-subscriptions">Provider-issued subscriptions and entitlements</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="tenancy-model.html#tenancy-isolation">Isolation and the governance boundary</a>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <button class="nav-item-toggle"></button>
+    <a class="nav-link" href="web-consoles.html">Web Consoles</a>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="web-consoles.html#cloud-provider-admin-console">Cloud Provider Admin Console</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="web-consoles.html#maas-customer-portal">MaaS Customer Portal</a>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <button class="nav-item-toggle"></button>
+    <a class="nav-link" href="lab-environment-introduction.html">Lab Environment Introduction</a>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="lab-environment-introduction.html#git-server">Git Server</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="lab-environment-introduction.html#cloud-provider-admin-console">Cloud Provider Admin Console</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="lab-environment-introduction.html#maas-customer-portal">MaaS Customer Portal</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="lab-environment-introduction.html#idp-onboarding-webapp">IdP Onboarding WebApp</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="lab-environment-introduction.html#chat-webapp">Chat webapp</a>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <button class="nav-item-toggle"></button>
+    <a class="nav-link" href="cloud-provider-admin-console.html">Cloud Provider Admin Console</a>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="cloud-provider-admin-console.html#ai-grid-section">AI Grid Section</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="cloud-provider-admin-console.html#monitoring-section">Monitoring Section</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="cloud-provider-admin-console.html#clusters-section">Clusters Section</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="cloud-provider-admin-console.html#organizations-section">Organizations Section</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="cloud-provider-admin-console.html#models-section">Models Section</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="cloud-provider-admin-console.html#subscriptions-section">Subscriptions Section</a>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <button class="nav-item-toggle"></button>
+    <a class="nav-link" href="deploying-models-into-the-grid.html">Deploying Models into the Grid</a>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="deploying-models-into-the-grid.html#deploying-models">Deploying models</a>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item is-current-page" data-depth="1">
+    <button class="nav-item-toggle"></button>
+    <a class="nav-link" href="onboarding-an-organization.html">Onboarding an Organization</a>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="#onboarding-wonka-org">Onboarding Wonka Organization</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="#onboarding-stark-org">Onboarding Stark Organization</a>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <button class="nav-item-toggle"></button>
+    <a class="nav-link" href="managing-model-subscriptions.html">Managing Model Subscriptions</a>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="managing-model-subscriptions.html#wonka-subscriptions">Wonka Subscriptions</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="managing-model-subscriptions.html#stark-subscriptions">Stark Subscriptions</a>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <button class="nav-item-toggle"></button>
+    <a class="nav-link" href="accessing-models-as-org-users.html">Accessing Models as Org Users</a>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="accessing-models-as-org-users.html#model-endpoints">Model Endpoints</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="accessing-models-as-org-users.html#creating-api-keys">Creating API Keys</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="accessing-models-as-org-users.html#inference-requests">Inference Requests</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="accessing-models-as-org-users.html#revoking-api-keys">Revoking API Keys</a>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <button class="nav-item-toggle"></button>
+    <a class="nav-link" href="accessing-observability.html">Accessing Observability</a>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="accessing-observability.html#regular-user-observability">Regular User Observability</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="accessing-observability.html#org-admin-user-observability">Org Admin User Observability</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="accessing-observability.html#cloud-provider-admin-observability">Cloud Provider Admin Observability</a>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <button class="nav-item-toggle"></button>
+    <a class="nav-link" href="closing-thoughts.html">Closing Thoughts</a>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="closing-thoughts.html#what-we-covered">What We Covered</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="closing-thoughts.html#what-we-didnt-cover">What We Didn&#8217;t Cover</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="closing-thoughts.html#feedback">Feedback and Contributions</a>
+  </li>
+</ul>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="0">
+<ul class="nav-list">
+  <li class="nav-item" data-depth="1">
+    <a class="nav-link" href="lab-environment.html">Lab Environment</a>
+  </li>
+</ul>
+  </li>
+</ul>
+  </nav>
+</div>
+    </div>
+  </aside>
+</div>
+<main class="article">
+<div class="toolbar" role="navigation">
+<button class="nav-toggle"></button>
+<nav class="breadcrumbs" aria-label="breadcrumbs">
+  <ul>
+    <li><a href="welcome.html">LAB - OCP AI Multicluster Inference</a></li>
+    <li><a href="onboarding-an-organization.html">Onboarding an Organization</a></li>
+  </ul>
+</nav>
+  <div class="edit-this-page"><a href="https://github.com/RHsyseng/ocp-ai-multicluster-inference/edit/lab-3.6/documentation/modules/ROOT/pages/onboarding-an-organization.adoc">Edit this Page</a></div>
+  </div>
+  <div class="content">
+<article class="doc">
+<h1 class="page">Onboarding an Organization</h1>
+<div id="preamble">
+<div class="sectionbody">
+<div class="paragraph">
+<p>We have the models deployed, but before we can provide access to them, we need to onboard different organizations. In this section we will be onboarding two organizations.</p>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="onboarding-wonka-org"><a class="anchor" href="#onboarding-wonka-org"></a>Onboarding Wonka Organization</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>Let&#8217;s start by accessing the IdP Onboarding WebApp (remember you can use the bookmark). You will get presented with the following screen:</p>
+</div>
+<div class="paragraph">
+<p><span class="image"><img src="_images/idp-onboard-1.png" alt="IDP Onboard WebApp"></span></p>
+</div>
+<div class="paragraph">
+<p>We will be using this app to onboard organizations, under the hood, the app is connecting to a Keycloak server and making the required configurations. In a real scenario, the cloud provider admin and the organization admin need to work together to configure the brokerage between the two systems.</p>
+</div>
+<div class="paragraph">
+<p>Once you&#8217;re in the WebApp, fill the fields as follows:</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p>Organization: <code>wonka</code></p>
+</li>
+<li>
+<p>Email domain: <code>wonka.com</code></p>
+</li>
+<li>
+<p>Custom groups: <code>sales</code> and <code>operations</code></p>
+</li>
+<li>
+<p>Users:</p>
+<div class="ulist">
+<ul>
+<li>
+<p>Role: <code>Admin</code></p>
+</li>
+<li>
+<p>Username: <code>willy</code></p>
+</li>
+<li>
+<p>First Name: <code>Willy</code></p>
+</li>
+<li>
+<p>Last Name: <code>Wonka</code></p>
+</li>
+<li>
+<p>Password: <code>willy123</code></p>
+</li>
+<li>
+<p>Custom Groups: <code>operations</code></p>
+</li>
+<li>
+<p>Role: <code>User</code></p>
+</li>
+<li>
+<p>Username: <code>charlie</code></p>
+</li>
+<li>
+<p>First Name: <code>Charlie</code></p>
+</li>
+<li>
+<p>Last Name: <code>Bucket</code></p>
+</li>
+<li>
+<p>Password: <code>charlie123</code></p>
+</li>
+<li>
+<p>Custom Groups: <code>sales</code></p>
+</li>
+</ul>
+</div>
+</li>
+</ul>
+</div>
+<div class="paragraph">
+<p>This is how it should look:</p>
+</div>
+<div class="paragraph">
+<p><span class="image"><img src="_images/idp-onboard-2.png" alt="IDP Onboard WebApp"></span></p>
+</div>
+<div class="paragraph">
+<p>Once you&#8217;re done, click <code>Onboard</code>.</p>
+</div>
+<div class="paragraph">
+<p>When the onboarding operation finishes, the web app will output the relevant configuration that needs to be set in the Cloud Provider Admin Console.</p>
+</div>
+<div class="paragraph">
+<p><span class="image"><img src="_images/idp-onboard-3.png" alt="IDP Onboard WebApp 2"></span></p>
+</div>
+<div class="paragraph">
+<p>Now, we need to go back to the Cloud Provider Admin Console and go to the <code>Organizations</code> section.</p>
+</div>
+<div class="olist arabic">
+<ol class="arabic">
+<li>
+<p>Click <code>Create organization</code>.</p>
+</li>
+<li>
+<p>Name:</p>
+<div class="listingblock console-input">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-input hljs" data-lang="input">wonka</code></pre>
+</div>
+</div>
+</li>
+<li>
+<p>Domain 1:</p>
+<div class="listingblock console-input">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-input hljs" data-lang="input">wonka.com</code></pre>
+</div>
+</div>
+</li>
+<li>
+<p>Click <code>Next</code>.</p>
+</li>
+<li>
+<p>Identity provider name:</p>
+<div class="listingblock console-input">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-input hljs" data-lang="input">Wonka</code></pre>
+</div>
+</div>
+</li>
+<li>
+<p>Description: <code>Leave empty</code></p>
+</li>
+<li>
+<p>Client ID:</p>
+<div class="listingblock console-input">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-input hljs" data-lang="input">saas-broker</code></pre>
+</div>
+</div>
+</li>
+<li>
+<p>Client secret reference:</p>
+<div class="listingblock console-input">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-input hljs" data-lang="input">wonka-idp</code></pre>
+</div>
+</div>
+</li>
+<li>
+<p>Issuer:</p>
+<div class="listingblock console-input">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-input hljs" data-lang="input"><a href="https://keycloak-maas-db.apps.hub.grid.lab/realms/wonka-idp" class="bare">https://keycloak-maas-db.apps.hub.grid.lab/realms/wonka-idp</a></code></pre>
+</div>
+</div>
+</li>
+<li>
+<p>Default scopes:</p>
+<div class="listingblock console-input">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-input hljs" data-lang="input">openid email profile</code></pre>
+</div>
+</div>
+</li>
+<li>
+<p>Authorization URL:</p>
+<div class="listingblock console-input">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-input hljs" data-lang="input"><a href="https://keycloak-maas-db.apps.hub.grid.lab/realms/wonka-idp/protocol/openid-connect/auth" class="bare">https://keycloak-maas-db.apps.hub.grid.lab/realms/wonka-idp/protocol/openid-connect/auth</a></code></pre>
+</div>
+</div>
+</li>
+<li>
+<p>Token URL:</p>
+<div class="listingblock console-input">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-input hljs" data-lang="input"><a href="https://keycloak-maas-db.apps.hub.grid.lab/realms/wonka-idp/protocol/openid-connect/token" class="bare">https://keycloak-maas-db.apps.hub.grid.lab/realms/wonka-idp/protocol/openid-connect/token</a></code></pre>
+</div>
+</div>
+</li>
+<li>
+<p>User info URL:</p>
+<div class="listingblock console-input">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-input hljs" data-lang="input"><a href="https://keycloak-maas-db.apps.hub.grid.lab/realms/wonka-idp/protocol/openid-connect/userinfo" class="bare">https://keycloak-maas-db.apps.hub.grid.lab/realms/wonka-idp/protocol/openid-connect/userinfo</a></code></pre>
+</div>
+</div>
+</li>
+<li>
+<p>JSON Web Key Set (JWKS) URL:</p>
+<div class="listingblock console-input">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-input hljs" data-lang="input"><a href="https://keycloak-maas-db.apps.hub.grid.lab/realms/wonka-idp/protocol/openid-connect/certs" class="bare">https://keycloak-maas-db.apps.hub.grid.lab/realms/wonka-idp/protocol/openid-connect/certs</a></code></pre>
+</div>
+</div>
+</li>
+<li>
+<p>Logout URL:</p>
+<div class="listingblock console-input">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-input hljs" data-lang="input"><a href="https://keycloak-maas-db.apps.hub.grid.lab/realms/wonka-idp/protocol/openid-connect/logout" class="bare">https://keycloak-maas-db.apps.hub.grid.lab/realms/wonka-idp/protocol/openid-connect/logout</a></code></pre>
+</div>
+</div>
+</li>
+<li>
+<p>Click <code>Next</code>.</p>
+</li>
+<li>
+<p>Click <code>Create organization</code>.</p>
+</li>
+</ol>
+</div>
+<div class="paragraph">
+<p>This is how the review step should look:</p>
+</div>
+<div class="paragraph">
+<p><span class="image"><img src="_images/org-onboard-1.png" alt="Org Onboard Review"></span></p>
+</div>
+<div class="paragraph">
+<p>Once we click create, the organization will show up in the console:</p>
+</div>
+<div class="paragraph">
+<p><span class="image"><img src="_images/org-onboard-2.png" alt="Org Onboard Review"></span></p>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="onboarding-stark-org"><a class="anchor" href="#onboarding-stark-org"></a>Onboarding Stark Organization</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>We repeat what we did with the Wonka organization, this time for Stark. Here are the relevant settings:</p>
+</div>
+<div class="paragraph">
+<p>Go to the IdP Onboarding WebApp and fill the details as follows:</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p>Organization: <code>stark</code></p>
+</li>
+<li>
+<p>Email domain: <code>stark.com</code></p>
+</li>
+<li>
+<p>Custom groups: <code>sales</code> and <code>operations</code></p>
+</li>
+<li>
+<p>Users:</p>
+<div class="ulist">
+<ul>
+<li>
+<p>Role: <code>Admin</code></p>
+</li>
+<li>
+<p>Username: <code>tony</code></p>
+</li>
+<li>
+<p>First Name: <code>Tony</code></p>
+</li>
+<li>
+<p>Last Name: <code>Stark</code></p>
+</li>
+<li>
+<p>Password: <code>tony123</code></p>
+</li>
+<li>
+<p>Custom Groups: <code>operations</code></p>
+</li>
+<li>
+<p>Role: <code>User</code></p>
+</li>
+<li>
+<p>Username: <code>jarvis</code></p>
+</li>
+<li>
+<p>First Name: <code>Jarvis</code></p>
+</li>
+<li>
+<p>Last Name: <code>AI</code></p>
+</li>
+<li>
+<p>Password: <code>jarvis123</code></p>
+</li>
+<li>
+<p>Custom Groups: <code>sales</code></p>
+</li>
+</ul>
+</div>
+</li>
+</ul>
+</div>
+<div class="paragraph">
+<p>After the webapp onboards the organization, go to the Cloud Provider Admin Console and enroll this new org under Organizations as we did with Wonka.</p>
+</div>
+<div class="paragraph">
+<p>This is how the review step should look:</p>
+</div>
+<div class="paragraph">
+<p><span class="image"><img src="_images/org-onboard-3.png" alt="Org Onboard Review"></span></p>
+</div>
+<div class="paragraph">
+<p>With the two organizations onboarded, now it&#8217;s time to expose models to them.</p>
+</div>
+</div>
+</div>
+<nav class="pagination">
+  <span class="prev"><a href="deploying-models-into-the-grid.html">Deploying Models into the Grid</a></span>
+  <span class="next"><a href="managing-model-subscriptions.html">Managing Model Subscriptions</a></span>
+</nav>
+</article>
+<aside class="toc sidebar" data-title="Contents" data-levels="2">
+  <div class="toc-menu"></div>
+</aside>
+  </div>
+</main>
+</div>
+<footer class="footer">
+  <a class="rhd-logo" href="https://redhat.com" target="_blank"></div>
+</footer>
+<script src="../_/js/vendor/clipboard.js"></script>
+<script src="../_/js/site.js"></script>
+<script async src="../_/js/vendor/highlight.js"></script>
+<script src="../_/js/image-zoom.js"></script>
+  </body>
+</html>

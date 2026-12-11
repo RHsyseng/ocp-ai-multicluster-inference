@@ -5,6 +5,8 @@
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <title>Closing Thoughts :: LAB - OCP AI Multicluster Inference</title>
     <link rel="canonical" href="https://labs.sysdeseng.com/3.6/closing-thoughts.html">
+    <link rel="prev" href="accessing-observability.html">
+    <link rel="next" href="lab-environment.html">
     <meta name="generator" content="Antora 3.0.0">
     <link rel="stylesheet" href="../_/css/site.css">
   </head>
@@ -62,9 +64,6 @@
     <a class="nav-link" href="welcome.html#resizing-sections">Resizing App Sections</a>
   </li>
   <li class="nav-item" data-depth="3">
-    <a class="nav-link" href="welcome.html#multiple-terminals">Opening Multiple Terminals</a>
-  </li>
-  <li class="nav-item" data-depth="3">
     <a class="nav-link" href="welcome.html#web-browser">Web Browser</a>
   </li>
 </ul>
@@ -94,7 +93,7 @@
   </li>
   <li class="nav-item" data-depth="1">
     <button class="nav-item-toggle"></button>
-    <a class="nav-link" href="mci-intro.html">Introduction to Red Hat OpenShift AI Multi-Cluster Inference</a>
+    <a class="nav-link" href="mci-intro.html">Introduction to Red Hat OpenShift AI Multicluster Inference</a>
 <ul class="nav-list">
   <li class="nav-item" data-depth="2">
     <a class="nav-link" href="mci-intro.html#service-provider-pov">Service Provider PoV</a>
@@ -103,7 +102,7 @@
     <a class="nav-link" href="mci-intro.html#journey-to-multicluster-inference">The Journey to Multicluster Inference</a>
   </li>
   <li class="nav-item" data-depth="2">
-    <a class="nav-link" href="mci-intro.html#distributed-multicluster-inference-architecture">Distributed Multi-Cluster Inference architecture</a>
+    <a class="nav-link" href="mci-intro.html#distributed-multicluster-inference-architecture">Distributed Multicluster Inference architecture</a>
   </li>
   <li class="nav-item" data-depth="2">
     <a class="nav-link" href="mci-intro.html#inference-entrypoint-clusters">Inference Entrypoint Clusters</a>
@@ -116,10 +115,10 @@
   </li>
   <li class="nav-item" data-depth="2">
     <button class="nav-item-toggle"></button>
-    <a class="nav-link" href="mci-intro.html#multicluster-inference-routing">Multi-Cluster Inference routing</a>
+    <a class="nav-link" href="mci-intro.html#multicluster-inference-routing">Multicluster Inference routing</a>
 <ul class="nav-list">
   <li class="nav-item" data-depth="3">
-    <a class="nav-link" href="mci-intro.html##why-multicluster-routing-is-hard">Why Multi-Cluster Routing is Hard</a>
+    <a class="nav-link" href="mci-intro.html#why-multicluster-routing-is-hard">Why Multicluster Routing is Hard</a>
   </li>
   <li class="nav-item" data-depth="3">
     <a class="nav-link" href="mci-intro.html#where-does-glbs-fit">Where does Global LoadBalancer Service Fit?</a>
@@ -212,7 +211,7 @@
 <ul class="nav-list">
   <li class="nav-item" data-depth="2">
     <button class="nav-item-toggle"></button>
-    <a class="nav-link" href="identity-management.html#tenant-identity-onboarding">Tenant onboarding and identity integration</a>
+    <a class="nav-link" href="identity-management.html#tenant-identity-onboarding">Organization onboarding and identity integration</a>
 <ul class="nav-list">
   <li class="nav-item" data-depth="3">
     <a class="nav-link" href="identity-management.html#breakglass">The breakglass account</a>
@@ -239,6 +238,151 @@
   </li>
 </ul>
   </li>
+  <li class="nav-item" data-depth="1">
+    <button class="nav-item-toggle"></button>
+    <a class="nav-link" href="web-consoles.html">Web Consoles</a>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="web-consoles.html#cloud-provider-admin-console">Cloud Provider Admin Console</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="web-consoles.html#maas-customer-portal">MaaS Customer Portal</a>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <button class="nav-item-toggle"></button>
+    <a class="nav-link" href="lab-environment-introduction.html">Lab Environment Introduction</a>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="lab-environment-introduction.html#git-server">Git Server</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="lab-environment-introduction.html#cloud-provider-admin-console">Cloud Provider Admin Console</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="lab-environment-introduction.html#maas-customer-portal">MaaS Customer Portal</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="lab-environment-introduction.html#idp-onboarding-webapp">IdP Onboarding WebApp</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="lab-environment-introduction.html#chat-webapp">Chat webapp</a>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <button class="nav-item-toggle"></button>
+    <a class="nav-link" href="cloud-provider-admin-console.html">Cloud Provider Admin Console</a>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="cloud-provider-admin-console.html#ai-grid-section">AI Grid Section</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="cloud-provider-admin-console.html#monitoring-section">Monitoring Section</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="cloud-provider-admin-console.html#clusters-section">Clusters Section</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="cloud-provider-admin-console.html#organizations-section">Organizations Section</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="cloud-provider-admin-console.html#models-section">Models Section</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="cloud-provider-admin-console.html#subscriptions-section">Subscriptions Section</a>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <button class="nav-item-toggle"></button>
+    <a class="nav-link" href="deploying-models-into-the-grid.html">Deploying Models into the Grid</a>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="deploying-models-into-the-grid.html#deploying-models">Deploying models</a>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <button class="nav-item-toggle"></button>
+    <a class="nav-link" href="onboarding-an-organization.html">Onboarding an Organization</a>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="onboarding-an-organization.html#onboarding-wonka-org">Onboarding Wonka Organization</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="onboarding-an-organization.html#onboarding-stark-org">Onboarding Stark Organization</a>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <button class="nav-item-toggle"></button>
+    <a class="nav-link" href="managing-model-subscriptions.html">Managing Model Subscriptions</a>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="managing-model-subscriptions.html#wonka-subscriptions">Wonka Subscriptions</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="managing-model-subscriptions.html#stark-subscriptions">Stark Subscriptions</a>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <button class="nav-item-toggle"></button>
+    <a class="nav-link" href="accessing-models-as-org-users.html">Accessing Models as Org Users</a>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="accessing-models-as-org-users.html#model-endpoints">Model Endpoints</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="accessing-models-as-org-users.html#creating-api-keys">Creating API Keys</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="accessing-models-as-org-users.html#inference-requests">Inference Requests</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="accessing-models-as-org-users.html#revoking-api-keys">Revoking API Keys</a>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <button class="nav-item-toggle"></button>
+    <a class="nav-link" href="accessing-observability.html">Accessing Observability</a>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="accessing-observability.html#regular-user-observability">Regular User Observability</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="accessing-observability.html#org-admin-user-observability">Org Admin User Observability</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="accessing-observability.html#cloud-provider-admin-observability">Cloud Provider Admin Observability</a>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item is-current-page" data-depth="1">
+    <button class="nav-item-toggle"></button>
+    <a class="nav-link" href="closing-thoughts.html">Closing Thoughts</a>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="#what-we-covered">What We Covered</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="#what-we-didnt-cover">What We Didn&#8217;t Cover</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="#feedback">Feedback and Contributions</a>
+  </li>
+</ul>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="0">
+<ul class="nav-list">
+  <li class="nav-item" data-depth="1">
+    <a class="nav-link" href="lab-environment.html">Lab Environment</a>
+  </li>
 </ul>
   </li>
 </ul>
@@ -261,18 +405,85 @@
   <div class="content">
 <article class="doc">
 <h1 class="page">Closing Thoughts</h1>
+<div id="preamble">
+<div class="sectionbody">
 <div class="paragraph">
-<p>In conclusion, deploying OpenShift for 5G RAN RDS deployments via GitOps using the ZTP workflow is a powerful and efficient way to manage infrastructure in large telco environments.</p>
+<p>In conclusion, distributed inference through Red Hat OpenShift AI is a powerful way to turn a fleet of clusters into a single, governed inference service: one stable endpoint, one set of policies, and one source of usage truth, no matter where the GPUs actually live. Instead of managing every cluster as its own island, the AI Grid acts as the connective tissue that lets a service provider operate, monetize, and observe distributed GPU capacity as one product.</p>
 </div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="what-we-covered"><a class="anchor" href="#what-we-covered"></a>What We Covered</h2>
+<div class="sectionbody">
 <div class="paragraph">
-<p>Through this lab, we have learned how the ZTP workflow helps us to deploy SNO clusters at scale by using OpenShift, RHACM, and Argo CD. All of this, while leveraging GitOps methodologies.</p>
+<p>Through this lab, we have walked the full journey from concepts to operations:</p>
 </div>
+<div class="ulist">
+<ul>
+<li>
+<p>We explored the <a href="mci-intro.html" class="xref page">distributed multicluster inference architecture</a>: entrypoint clusters where client traffic arrives, inference clusters where models actually run, and the AI Gateway layer that connects the two, including how intelligent routing works and how the KV cache is kept warm.</p>
+</li>
+<li>
+<p>We broke down the <a href="components-breakdown.html" class="xref page">control plane components</a> (MaaS, metering, and the Customer Portal) and the data plane components (AI Grid Networking, llm-d, and vLLM).</p>
+</li>
+<li>
+<p>We reviewed the <a href="personas.html" class="xref page">personas</a> involved, the <a href="identity-management.html" class="xref page">identity management</a> model (tenant onboarding, external IdP integration, API keys, and the breakglass account), and the <a href="tenancy-model.html" class="xref page">tenancy model</a> based on subscriptions and entitlements.</p>
+</li>
+<li>
+<p>As the Cloud Provider Admin, we <a href="deploying-models-into-the-grid.html" class="xref page">deployed models into the grid</a> (<code>facebook-opt-125m</code> and <code>tiny-random-llama</code>) and exposed them as shared services.</p>
+</li>
+<li>
+<p>We <a href="onboarding-an-organization.html" class="xref page">onboarded organizations</a> (Wonka and Stark) and their users.</p>
+</li>
+<li>
+<p>We <a href="managing-model-subscriptions.html" class="xref page">managed model subscriptions</a>, controlling which models each organization and group can access, along with their token rate limits.</p>
+</li>
+<li>
+<p>As organization users, we <a href="accessing-models-as-org-users.html" class="xref page">consumed models</a> through a single, stable endpoint from real workloads.</p>
+</li>
+<li>
+<p>Finally, we used the <a href="accessing-observability.html" class="xref page">observability dashboards</a> to monitor usage, routing decisions, and platform health from three different points of view: the organization user, the organization admin, and the Cloud Provider Admin.</p>
+</li>
+</ul>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="what-we-didnt-cover"><a class="anchor" href="#what-we-didnt-cover"></a>What We Didn&#8217;t Cover</h2>
+<div class="sectionbody">
 <div class="paragraph">
-<p>One topic that we didn&#8217;t cover is the <a href="https://docs.redhat.com/en/documentation/openshift_container_platform/4.20/html/scalability_and_performance/comparing-cluster-configurations">Cluster Compare Tool</a>, with this tool you can verify that a cluster has been configured according to the <a href="https://docs.redhat.com/en/documentation/openshift_container_platform/4.20/html/scalability_and_performance/telco-ran-du-ref-design-specs#telco-ref-design-overview_telco-ran-du">Reference Design Specification</a>. We encourage you to take a look and even run the tool against one of the SNOs you deployed in this lab.</p>
+<p>Some topics were out of scope for this lab, but are worth exploring on your own:</p>
 </div>
+<div class="ulist">
+<ul>
+<li>
+<p>A multi-region setup with a Global Load Balancing Service (GLBS) in front of several entrypoint clusters. In this lab we ran a single entrypoint, but the same model extends naturally to one entrypoint per region.</p>
+</li>
+<li>
+<p>Dedicated model deployments restricted to a single organization, as opposed to the shared models we deployed here (coming in future releases).</p>
+</li>
+<li>
+<p>Extending metering beyond token consumption to GPU-hours based chargeback, and integrating that data with billing systems (coming in future releases).</p>
+</li>
+<li>
+<p>Agentic workloads and MCP tool routing at the gateway, where the request target is a tool rather than a model.</p>
+</li>
+</ul>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="feedback"><a class="anchor" href="#feedback"></a>Feedback and Contributions</h2>
+<div class="sectionbody">
 <div class="paragraph">
-<p>We hope you enjoyed this lab, we are open to suggestions/feedback/contributions via pull requests.</p>
+<p>We hope you enjoyed this lab. We are open to suggestions, feedback, and contributions via pull requests/issues on the <a href="https://github.com/RHsyseng/ocp-ai-multicluster-inference">laboratory repository</a>.</p>
 </div>
+</div>
+</div>
+<nav class="pagination">
+  <span class="prev"><a href="accessing-observability.html">Accessing Observability</a></span>
+  <span class="next"><a href="lab-environment.html">Lab Environment</a></span>
+</nav>
 </article>
 <aside class="toc sidebar" data-title="Contents" data-levels="2">
   <div class="toc-menu"></div>

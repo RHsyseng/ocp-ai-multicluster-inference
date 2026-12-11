@@ -5,6 +5,8 @@
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <title>Introduction to the lab environment :: LAB - OCP AI Multicluster Inference</title>
     <link rel="canonical" href="https://labs.sysdeseng.com/3.6/lab-environment-introduction.html">
+    <link rel="prev" href="web-consoles.html">
+    <link rel="next" href="cloud-provider-admin-console.html">
     <meta name="generator" content="Antora 3.0.0">
     <link rel="stylesheet" href="../_/css/site.css">
   </head>
@@ -62,9 +64,6 @@
     <a class="nav-link" href="welcome.html#resizing-sections">Resizing App Sections</a>
   </li>
   <li class="nav-item" data-depth="3">
-    <a class="nav-link" href="welcome.html#multiple-terminals">Opening Multiple Terminals</a>
-  </li>
-  <li class="nav-item" data-depth="3">
     <a class="nav-link" href="welcome.html#web-browser">Web Browser</a>
   </li>
 </ul>
@@ -94,7 +93,7 @@
   </li>
   <li class="nav-item" data-depth="1">
     <button class="nav-item-toggle"></button>
-    <a class="nav-link" href="mci-intro.html">Introduction to Red Hat OpenShift AI Multi-Cluster Inference</a>
+    <a class="nav-link" href="mci-intro.html">Introduction to Red Hat OpenShift AI Multicluster Inference</a>
 <ul class="nav-list">
   <li class="nav-item" data-depth="2">
     <a class="nav-link" href="mci-intro.html#service-provider-pov">Service Provider PoV</a>
@@ -103,7 +102,7 @@
     <a class="nav-link" href="mci-intro.html#journey-to-multicluster-inference">The Journey to Multicluster Inference</a>
   </li>
   <li class="nav-item" data-depth="2">
-    <a class="nav-link" href="mci-intro.html#distributed-multicluster-inference-architecture">Distributed Multi-Cluster Inference architecture</a>
+    <a class="nav-link" href="mci-intro.html#distributed-multicluster-inference-architecture">Distributed Multicluster Inference architecture</a>
   </li>
   <li class="nav-item" data-depth="2">
     <a class="nav-link" href="mci-intro.html#inference-entrypoint-clusters">Inference Entrypoint Clusters</a>
@@ -116,10 +115,10 @@
   </li>
   <li class="nav-item" data-depth="2">
     <button class="nav-item-toggle"></button>
-    <a class="nav-link" href="mci-intro.html#multicluster-inference-routing">Multi-Cluster Inference routing</a>
+    <a class="nav-link" href="mci-intro.html#multicluster-inference-routing">Multicluster Inference routing</a>
 <ul class="nav-list">
   <li class="nav-item" data-depth="3">
-    <a class="nav-link" href="mci-intro.html##why-multicluster-routing-is-hard">Why Multi-Cluster Routing is Hard</a>
+    <a class="nav-link" href="mci-intro.html#why-multicluster-routing-is-hard">Why Multicluster Routing is Hard</a>
   </li>
   <li class="nav-item" data-depth="3">
     <a class="nav-link" href="mci-intro.html#where-does-glbs-fit">Where does Global LoadBalancer Service Fit?</a>
@@ -212,7 +211,7 @@
 <ul class="nav-list">
   <li class="nav-item" data-depth="2">
     <button class="nav-item-toggle"></button>
-    <a class="nav-link" href="identity-management.html#tenant-identity-onboarding">Tenant onboarding and identity integration</a>
+    <a class="nav-link" href="identity-management.html#tenant-identity-onboarding">Organization onboarding and identity integration</a>
 <ul class="nav-list">
   <li class="nav-item" data-depth="3">
     <a class="nav-link" href="identity-management.html#breakglass">The breakglass account</a>
@@ -239,6 +238,151 @@
   </li>
 </ul>
   </li>
+  <li class="nav-item" data-depth="1">
+    <button class="nav-item-toggle"></button>
+    <a class="nav-link" href="web-consoles.html">Web Consoles</a>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="web-consoles.html#cloud-provider-admin-console">Cloud Provider Admin Console</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="web-consoles.html#maas-customer-portal">MaaS Customer Portal</a>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item is-current-page" data-depth="1">
+    <button class="nav-item-toggle"></button>
+    <a class="nav-link" href="lab-environment-introduction.html">Lab Environment Introduction</a>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="#git-server">Git Server</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="#cloud-provider-admin-console">Cloud Provider Admin Console</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="#maas-customer-portal">MaaS Customer Portal</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="#idp-onboarding-webapp">IdP Onboarding WebApp</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="#chat-webapp">Chat webapp</a>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <button class="nav-item-toggle"></button>
+    <a class="nav-link" href="cloud-provider-admin-console.html">Cloud Provider Admin Console</a>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="cloud-provider-admin-console.html#ai-grid-section">AI Grid Section</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="cloud-provider-admin-console.html#monitoring-section">Monitoring Section</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="cloud-provider-admin-console.html#clusters-section">Clusters Section</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="cloud-provider-admin-console.html#organizations-section">Organizations Section</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="cloud-provider-admin-console.html#models-section">Models Section</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="cloud-provider-admin-console.html#subscriptions-section">Subscriptions Section</a>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <button class="nav-item-toggle"></button>
+    <a class="nav-link" href="deploying-models-into-the-grid.html">Deploying Models into the Grid</a>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="deploying-models-into-the-grid.html#deploying-models">Deploying models</a>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <button class="nav-item-toggle"></button>
+    <a class="nav-link" href="onboarding-an-organization.html">Onboarding an Organization</a>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="onboarding-an-organization.html#onboarding-wonka-org">Onboarding Wonka Organization</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="onboarding-an-organization.html#onboarding-stark-org">Onboarding Stark Organization</a>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <button class="nav-item-toggle"></button>
+    <a class="nav-link" href="managing-model-subscriptions.html">Managing Model Subscriptions</a>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="managing-model-subscriptions.html#wonka-subscriptions">Wonka Subscriptions</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="managing-model-subscriptions.html#stark-subscriptions">Stark Subscriptions</a>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <button class="nav-item-toggle"></button>
+    <a class="nav-link" href="accessing-models-as-org-users.html">Accessing Models as Org Users</a>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="accessing-models-as-org-users.html#model-endpoints">Model Endpoints</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="accessing-models-as-org-users.html#creating-api-keys">Creating API Keys</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="accessing-models-as-org-users.html#inference-requests">Inference Requests</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="accessing-models-as-org-users.html#revoking-api-keys">Revoking API Keys</a>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <button class="nav-item-toggle"></button>
+    <a class="nav-link" href="accessing-observability.html">Accessing Observability</a>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="accessing-observability.html#regular-user-observability">Regular User Observability</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="accessing-observability.html#org-admin-user-observability">Org Admin User Observability</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="accessing-observability.html#cloud-provider-admin-observability">Cloud Provider Admin Observability</a>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <button class="nav-item-toggle"></button>
+    <a class="nav-link" href="closing-thoughts.html">Closing Thoughts</a>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="closing-thoughts.html#what-we-covered">What We Covered</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="closing-thoughts.html#what-we-didnt-cover">What We Didn&#8217;t Cover</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="closing-thoughts.html#feedback">Feedback and Contributions</a>
+  </li>
+</ul>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="0">
+<ul class="nav-list">
+  <li class="nav-item" data-depth="1">
+    <a class="nav-link" href="lab-environment.html">Lab Environment</a>
+  </li>
 </ul>
   </li>
 </ul>
@@ -253,7 +397,7 @@
 <nav class="breadcrumbs" aria-label="breadcrumbs">
   <ul>
     <li><a href="welcome.html">LAB - OCP AI Multicluster Inference</a></li>
-    <li><a href="lab-environment-introduction.html">Introduction to the lab environment</a></li>
+    <li><a href="lab-environment-introduction.html">Lab Environment Introduction</a></li>
   </ul>
 </nav>
   <div class="edit-this-page"><a href="https://github.com/RHsyseng/ocp-ai-multicluster-inference/edit/lab-3.6/documentation/modules/ROOT/pages/lab-environment-introduction.adoc">Edit this Page</a></div>
@@ -264,7 +408,7 @@
 <div id="preamble">
 <div class="sectionbody">
 <div class="paragraph">
-<p>Before jumping into the hands-on sections, let&#8217;s get familiar with the lab environment we have available and I would recommend taking a second read of the <a href="introduction.html#what-you-will-achieve" class="xref page">What You Will Achieve</a> section.</p>
+<p>Before jumping into the hands-on sections, let&#8217;s get familiar with the lab environment we have available. We also recommend taking a second read of the <a href="introduction.html#what-you-will-achieve" class="xref page">What You Will Achieve</a> section.</p>
 </div>
 <div class="admonitionblock caution">
 <table>
@@ -273,18 +417,10 @@
 <i class="fa icon-caution" title="Caution"></i>
 </td>
 <td class="content">
-The following lab sections rely on having a lab environment accessible in order to do the hands-on work. If you&#8217;re a Red Hatter, you can order a lab environment already set up for you on the <a href="https://demo.redhat.com">Red Hat Demo Platform</a>. You just need to order the lab named <code>5G RAN Deployment on OpenShift</code>. Notice that it has a cost of ~ $56 to run through the lab. When the lab is launched, by default you will have 12 hours to complete it before it is destroyed. The estimated time to finish the lab might look like 12 hours total (2h provisioning time, 5h lab work, 5h margin). If you need further time, it can be manually extended up to 24h in total. If you still need to deploy a lab environment, follow the guide available <a href="lab-environment.html" class="xref page">here</a>.
+The following lab sections rely on having a lab environment accessible in order to do the hands-on work. If you&#8217;re a Red Hatter, you can order a lab environment already set up for you on the <a href="https://demo.redhat.com">Red Hat Demo Platform</a>. You just need to order the lab named <code>TBD</code>. Notice that it has a cost of ~ $56 to run through the lab. When the lab is launched, by default you will have 12 hours to complete it before it is destroyed. The estimated time to finish the lab might look like X hours total (Xh provisioning time, Xh lab work, Xh margin). If you need further time, it can be manually extended up to 24h in total. If you still need to deploy a lab environment, follow the guide available <a href="lab-environment.html" class="xref page">here</a>.
 </td>
 </tr>
 </table>
-</div>
-<div class="paragraph">
-<p>The following image presents a high-level overview of the lab environment:</p>
-</div>
-<div class="imageblock">
-<div class="content">
-<img src="_images/telco5g-lab.png" alt="Telco 5G Lab environment">
-</div>
 </div>
 </div>
 </div>
@@ -292,7 +428,8 @@ The following lab sections rely on having a lab environment accessible in order 
 <h2 id="git-server"><a class="anchor" href="#git-server"></a>Git Server</h2>
 <div class="sectionbody">
 <div class="paragraph">
-<p>A <a href="https://github.com/go-gitea/gitea">gitea</a> server is running on the infrastructure host, you can reach it at <a href="http://infra.5g-deployment.lab:3000/" class="bare">http://infra.5g-deployment.lab:3000/</a>. You can access through the pre-configured Firefox <span class="image"><img src="_images/bookmark-gitea.png" alt="Gitea bookmark icon"></span> bookmark.</p>
+<p>A <a href="https://forgejo.org/">Forgejo</a> server is running on the infrastructure host, you can reach it at <a href="https://infra.grid.lab:3000/" class="bare">https://infra.grid.lab:3000/</a>. &lt;OLD CONTENT&gt;
+You can access it through the pre-configured Firefox <span class="image"><img src="_images/forgejo-bookmark.png" alt="Forgejo bookmark icon"></span> bookmark.</p>
 </div>
 <div class="paragraph">
 <p>Credentials for the git server.</p>
@@ -308,66 +445,18 @@ The following lab sections rely on having a lab environment accessible in order 
 </ul>
 </div>
 <div class="paragraph">
-<p>You will use these credentials to log in to the Gitea WebUI and manage your GitOps repositories.</p>
+<p>You will use these credentials to log in to the Forgejo WebUI and manage your shared model catalog repository.</p>
 </div>
 </div>
 </div>
 <div class="sect1">
-<h2 id="container-registry"><a class="anchor" href="#container-registry"></a>Container Registry</h2>
+<h2 id="cloud-provider-admin-console"><a class="anchor" href="#cloud-provider-admin-console"></a>Cloud Provider Admin Console</h2>
 <div class="sectionbody">
 <div class="paragraph">
-<p>A <a href="https://docs.redhat.com/en/documentation/openshift_container_platform/4.20/html/disconnected_environments/mirroring-in-disconnected-environments#installing-mirroring-creating-registry">container registry</a> is running on the infrastructure host, you can reach it at <a href="https://infra.5g-deployment.lab:8443/" class="bare">https://infra.5g-deployment.lab:8443/</a>.</p>
-</div>
-<div class="admonitionblock warning">
-<table>
-<tr>
-<td class="icon">
-<i class="fa icon-warning" title="Warning"></i>
-</td>
-<td class="content">
-The mirror registry doesn&#8217;t have the WebUI enabled, you can only access it via terminal.
-</td>
-</tr>
-</table>
+<p>The Cloud Provider Admin Console for this grid deployment is reachable at <a href="https://ai-grid-provider-console-ai-grid-provider-console.apps.hub.grid.lab" class="bare">https://ai-grid-provider-console-ai-grid-provider-console.apps.hub.grid.lab</a>.</p>
 </div>
 <div class="paragraph">
-<p>Credentials for the container registry:</p>
-</div>
-<div class="ulist">
-<ul>
-<li>
-<p>Username: <code>admin</code></p>
-</li>
-<li>
-<p>Password: <code>r3dh4t1!</code></p>
-</li>
-</ul>
-</div>
-<div class="paragraph">
-<p>These credentials are required for podman login or similar commands when interacting with the mirror registry from the terminal.</p>
-</div>
-<div class="admonitionblock note">
-<table>
-<tr>
-<td class="icon">
-<i class="fa icon-note" title="Note"></i>
-</td>
-<td class="content">
-If you receive an error message regarding the certificate please re-run update-ca-trust on the hypervisor or add <code>--tls-verify=false</code> to the command line.
-</td>
-</tr>
-</table>
-</div>
-</div>
-</div>
-<div class="sect1">
-<h2 id="openshift-hub-cluster"><a class="anchor" href="#openshift-hub-cluster"></a>OpenShift Hub Cluster</h2>
-<div class="sectionbody">
-<div class="paragraph">
-<p>An OpenShift cluster is running on the infrastructure host, you can reach it at <a href="https://console-openshift-console.apps.hub.5g-deployment.lab" class="bare">https://console-openshift-console.apps.hub.5g-deployment.lab</a> and <a href="https://api.hub.5g-deployment.lab:6443" class="bare">https://api.hub.5g-deployment.lab:6443</a></p>
-</div>
-<div class="paragraph">
-<p>You can reach the Hub&#8217;s cluster OCP console through the pre-configured Firefox <span class="image"><img src="_images/bookmark-hub-ocp-console.png" alt="HUB OCP Console bookmark icon"></span> bookmark.</p>
+<p>You can reach the cloud provider admin console through the pre-configured Firefox <span class="image"><img src="_images/cpa-console-bookmark.png" alt="Cloud Provider Admin console bookmark icon"></span> bookmark.</p>
 </div>
 <div class="paragraph">
 <p>Credentials for the OCP cluster:</p>
@@ -385,52 +474,69 @@ If you receive an error message regarding the certificate please re-run update-c
 </div>
 </div>
 <div class="sect1">
-<h2 id="webserver"><a class="anchor" href="#webserver"></a>HTTP Server</h2>
+<h2 id="maas-customer-portal"><a class="anchor" href="#maas-customer-portal"></a>MaaS Customer Portal</h2>
 <div class="sectionbody">
 <div class="paragraph">
-<p>An HTTP server is deployed on the infrastructure host to publish the Red Hat CoreOS ISO and Red Hat CoreOS Rootfs images locally. These images are required to deploy the already existing infrastructure and the OpenShift Clusters that will be deployed in our lab. Server can be reached at <a href="http://infra.5g-deployment.lab:8080" class="bare">http://infra.5g-deployment.lab:8080</a> from the infrastructure host.</p>
+<p>The MaaS Customer Portal for this grid deployment is reachable at <a href="https://maas.apps.inference-entrypoint.grid.lab/maas-portal" class="bare">https://maas.apps.inference-entrypoint.grid.lab/maas-portal</a>.</p>
+</div>
+<div class="paragraph">
+<p>You can reach the MaaS customer portal through the pre-configured Firefox <span class="image"><img src="_images/maas-customer-portal-bookmark.png" alt="MaaS Customer Portal bookmark icon"></span> bookmark.</p>
+</div>
+<div class="paragraph">
+<p>Credentials for this console come from the onboarded IdPs.</p>
 </div>
 </div>
 </div>
 <div class="sect1">
-<h2 id="s3-storage"><a class="anchor" href="#s3-storage"></a>S3 Storage Server</h2>
+<h2 id="idp-onboarding-webapp"><a class="anchor" href="#idp-onboarding-webapp"></a>IdP Onboarding WebApp</h2>
 <div class="sectionbody">
 <div class="paragraph">
-<p>An S3 storage server is running on the infrastructure host in order to provide S3 backup and restore capabilities for the image-based upgrade process. You can access the management console at <a href="http://infra.5g-deployment.lab:9001/login" class="bare">http://infra.5g-deployment.lab:9001/login</a> and through the pre-configured Firefox <span class="image"><img src="_images/bookmark-minio.png" alt="Minio bookmark icon"></span> bookmark.</p>
-</div>
-<div class="ulist">
-<ul>
-<li>
-<p>Username: <code>admin</code></p>
-</li>
-<li>
-<p>Password: <code>admin1234</code></p>
-</li>
-</ul>
+<p>A webapp that interacts with a Keycloak server to onboard different customers through the hands-on exercises is reachable at <a href="http://infra.grid.lab:8383/" class="bare">http://infra.grid.lab:8383/</a>.</p>
 </div>
 <div class="paragraph">
-<p>Access the management console with these credentials to manage S3 buckets for backup and restore operations related to image-based upgrades.</p>
+<p>You can reach the webapp through the pre-configured Firefox <span class="image"><img src="_images/idp-onboard-bookmark.png" alt="IdP Onboard WebApp"></span> bookmark.</p>
+</div>
+<div class="admonitionblock important">
+<table>
+<tr>
+<td class="icon">
+<i class="fa icon-important" title="Important"></i>
+</td>
+<td class="content">
+This webapp was built for this lab and only for this lab, it&#8217;s not supported in any way outside this very specific lab.
+</td>
+</tr>
+</table>
 </div>
 </div>
 </div>
 <div class="sect1">
-<h2 id="openshift-seed-sno"><a class="anchor" href="#openshift-seed-sno"></a>OpenShift Seed SNO Cluster</h2>
+<h2 id="chat-webapp"><a class="anchor" href="#chat-webapp"></a>Chat webapp</h2>
 <div class="sectionbody">
 <div class="paragraph">
-<p>A Single Node OpenShift cluster is running on the infrastructure host running version v4.20.8 of OpenShift Container Platform. Its main purpose is to act as a dedicated single-node OpenShift cluster that you use to create a seed image and is deployed with the target OpenShift Container Platform version. It aligns with the <a href="https://docs.redhat.com/en/documentation/openshift_container_platform/4.20/html/edge_computing/image-based-installation-for-single-node-openshift#seed-cluster-guidelines">seed cluster guidelines</a> and includes the <a href="https://docs.redhat.com/en/documentation/openshift_container_platform/4.20/html/edge_computing/image-based-installation-for-single-node-openshift#ztp-image-based-upgrade-prereqs_ibi-understanding-image-based-install">software prerequisites</a> for an image-based installation and deployment and the <a href="https://docs.redhat.com/en/documentation/openshift_container_platform/4.20/html/edge_computing/image-based-installation-for-single-node-openshift#ibi-preparing-for-image-based-install">RAN DU profile for a seed image</a>.</p>
+<p>A webapp used to demonstrate the smart routing capabilities of inference requests through the hands-on exercises is reachable at <a href="http://infra.grid.lab:8282/" class="bare">http://infra.grid.lab:8282/</a>.</p>
 </div>
 <div class="paragraph">
-<p>Credentials for the seed SNO cluster:</p>
+<p>You can reach the webapp through the pre-configured Firefox <span class="image"><img src="_images/chat-app-bookmark.png" alt="Chat WebApp"></span> bookmark.</p>
 </div>
-<div class="ulist">
-<ul>
-<li>
-<p>Admin kubeconfig: It can be found either in the following path of the infrastructure host: ~/seed-cluster-kubeconfig or it can be downloaded from the RHACM Web Console.</p>
-</li>
-</ul>
+<div class="admonitionblock important">
+<table>
+<tr>
+<td class="icon">
+<i class="fa icon-important" title="Important"></i>
+</td>
+<td class="content">
+This webapp was built for this lab and only for this lab, it&#8217;s not supported in any way outside this very specific lab.
+</td>
+</tr>
+</table>
 </div>
 </div>
 </div>
+<nav class="pagination">
+  <span class="prev"><a href="web-consoles.html">Web Consoles</a></span>
+  <span class="next"><a href="cloud-provider-admin-console.html">Cloud Provider Admin Console</a></span>
+</nav>
 </article>
 <aside class="toc sidebar" data-title="Contents" data-levels="2">
   <div class="toc-menu"></div>
