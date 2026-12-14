@@ -109,7 +109,7 @@ quay.io/rhsysdeseng/modelcars:vllm-cpu
 +
 - Replicas: `1`
 - CPU: `2`
-- Memory: `4Gi`
+- Memory: `2Gi`
 - Advanced Settings -> Additional runtime arguments:
 +
 [.console-input]
