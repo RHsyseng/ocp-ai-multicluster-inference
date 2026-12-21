@@ -158,7 +158,7 @@ image:org-onboard-2.png[Org Onboard Review]
 [#onboarding-stark-org]
 == Onboarding Stark Organization
 
-We repeat what we did with the Wonka organization, this time for Stark. Here are the relevant settings:
+Let's start by accessing the IdP Onboarding WebApp (remember you can use the bookmark) and repeat what we did with the Wonka organization, this time for Stark. Here are the relevant settings:
 
 Go to the IdP Onboarding WebApp and fill the details as follows:
 
