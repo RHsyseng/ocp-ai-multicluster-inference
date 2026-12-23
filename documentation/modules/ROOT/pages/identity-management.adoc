@@ -16,12 +16,12 @@ Identity is bootstrapped by the cloud provider and then handed over to the organ
 
 NOTE: Providing and maintaining the IdP, the OIDC integration, and the organization's users and groups are **organization responsibilities**. The provider is responsible for onboarding the organization, issuing the breakglass account, and issuing the organization's subscriptions and entitlements.
 
-[#breakglass]
-=== The breakglass account
+//section disabled, not enabled in 3.6 MVP[#breakglass]
+//=== The breakglass account
 
-The Organization Admin breakglass account is **not deleted** after the organization connects its IdP. It is retained as a **recovery mechanism**: if the organization's IdP integration fails or access is otherwise lost, the breakglass account can be used to regain access to the organization and repair the integration.
+//The Organization Admin breakglass account is **not deleted** after the organization connects its IdP. It is retained as a **recovery mechanism**: if the organization's IdP integration fails or access is otherwise lost, the breakglass account can be used to regain access to the organization and repair the integration.
 
-NOTE: Treat the breakglass account as a privileged credential. Store it securely and reserve it for recovery scenarios; day-to-day access should go through the organization's own IdP.
+//NOTE: Treat the breakglass account as a privileged credential. Store it securely and reserve it for recovery scenarios; day-to-day access should go through the organization's own IdP.
 
 [#identity-sign-in-keys]
 == Sign-in and API keys

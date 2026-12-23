@@ -16,7 +16,7 @@
 * xref:mci-intro.adoc[Introduction to Red Hat OpenShift AI Multicluster Inference]
 ** xref:mci-intro.adoc#service-provider-pov[Service Provider PoV]
 ** xref:mci-intro.adoc#journey-to-multicluster-inference[The Journey to Multicluster Inference]
-** xref:mci-intro.adoc#distributed-multicluster-inference-architecture[Distributed Multicluster Inference architecture]
+** xref:mci-intro.adoc#distributed-multicluster-inference-architecture[Distributed Multicluster Inference Architecture]
 ** xref:mci-intro.adoc#inference-entrypoint-clusters[Inference Entrypoint Clusters]
 ** xref:mci-intro.adoc#inference-clusters[Inference Clusters]
 ** xref:mci-intro.adoc#ai-gateways[AI Gateways]

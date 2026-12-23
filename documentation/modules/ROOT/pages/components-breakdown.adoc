@@ -122,7 +122,7 @@ For each gateway reference on a `GridNetwork`, the operator writes a **versioned
 
 The **routing payload** contains the local site name, **candidate** model/provider entries, candidate **site and cluster identities**, freshness/ordering information, and **credential references**.
 
-IMPORTANT: Credential references contain locating information only. Token bytes are **never** written into overlays, ConfigMaps, status, or logs.
+IMPORTANT: Credential references contain locating information only. Access tokens are **never** written into overlays, ConfigMaps, status, or logs.
 
 A "candidate" is an eligible routing target (a model on a provider, reachable via Praxis).
 

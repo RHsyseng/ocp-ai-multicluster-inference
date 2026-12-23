@@ -3,7 +3,7 @@ include::_attributes.adoc[]
 :profile: ocp-ai-multicluster-inference
 
 Customers already run inference on several clusters (on-prem, a regional site, maybe a cloud burst).
-The painful part is that **each cluster is its own island**:
+The problematic part is that **each cluster is its own island**:
 
 - Applications hardcode endpoints and credentials.
 - Quotas and policies are configured per cluster.
@@ -17,10 +17,10 @@ The painful part is that **each cluster is its own island**:
 For a service provider, multicluster distributed inference means:
 
 - Exposing inference capabilities from a **fleet of distributed clusters as a single entity** managed by the provider.
-- Selling those capabilities to customers and doing **chargeback by token consumption or GPU-hours**.
-- Letting consumers use **shared models** published by the provider, or get **their own models** deployed on the provider's distributed infrastructure.
+- Monetizing those capabilities to customers and doing **chargeback by token consumption or GPU-hours**.
+- Letting consumers use **shared models** published by the provider, or **deploy their own models** on the provider's distributed infrastructure.
 
-**Who asks for this:** telcos and cloud providers, neoclouds, and enterprise internal providers. Organizations that want to **turn distributed GPU capacity into one service to sell**. Today their apps track every cluster endpoint, platform teams repeat work per cluster, and the business cannot tie GPUs to organizations. The goal is to make many clusters behave like **one governed service**.
+**Who is asking for this:** telcos and cloud providers, neoclouds, and enterprise internal providers. Organizations that want to **turn distributed GPU capacity into one service to monetize**. Today their apps track every cluster endpoint, platform teams repeat work per cluster, and the business cannot tie GPUs to organizations. The goal is to make many clusters behave like **one governed service**.
 
 Telcos and neoclouds are a natural fit: they already run large distributed deployments across the globe, have operational expertise in highly-available, high-demand environments, and can sell these services both B2B and B2C.
 
@@ -31,14 +31,14 @@ No customer arrives at a fully federated, sovereign AI Grid on day one. We fores
 
 1. **Single-cluster foundation**: Isolation and multi-tenancy within one cluster.
 2. **Single-tenant multi-cluster governance**: Fleet management for inference; multiple (potentially heterogeneous) clusters under one control plane and AI Gateway, with central policy authority, centralized quota management and routing.
-3. **Sovereign AI Grid**: Fleet operations, organization onboarding, routing and usage economics operate as one product, letting the operator monetize infrastructure as a token/inference business.
+3. **Sovereign AI Grid**: Turns distributed AI infrastructure into a unified, monetizable network. Combines fleet operations, enterprise onboarding, inference orchestration, and usage-based economics, while giving operators control over data residency, regional execution, and infrastructure monetization.
 
 The lab focuses on stage 2 to 3, based on OpenShift AI {ocp-ai-version}: A hub-and-spoke architecture for multi-cluster routing, model deployment onto a multi-cluster MaaS, and per-organization/per-user usage recording at the gateway.
 
 [#distributed-multicluster-inference-architecture]
-== Distributed Multicluster Inference architecture
+== Distributed Multicluster Inference Architecture
 
-The reference architecture separates **where requests enter** from **where inference runs**, connected by an AI Gateway layer.
+The reference architecture separates **where requests originate** from **where inference runs**, connected by an AI Gateway layer.
 
 .Multi-cluster inference architecture (click to enlarge)
 image::mci-arch.png[Multi-cluster inference architecture]
@@ -48,7 +48,7 @@ The sections below describe the role of each component. For a deeper description
 [#inference-entrypoint-clusters]
 === Inference Entrypoint Clusters
 
-An **entrypoint cluster** is where client traffic arrives. It hosts the **MaaS AI Gateway** (API keys, subscriptions, model catalog, auth, rate limiting, token metering; see xref:components-breakdown.adoc#models-as-a-service[MaaS]) *and* the **Praxis Edge/Consumer gateway** that connects out to the inference clusters. It publishes a **single, stable, model-addressable endpoint** (for example `https://inference.example.com/v1`) and is responsible for:
+An **entrypoint cluster** is where client traffic arrives. It hosts the **MaaS AI Gateway** (API keys, subscriptions, model catalog, auth, rate limiting, token metering; see xref:components-breakdown.adoc#models-as-a-service[MaaS]) *and* the **Praxis Edge/Consumer Gateway** that connects out to the inference clusters. It publishes a **single, stable, model-addressable endpoint** (for example `https://inference.example.com/v1`) and is responsible for:
 
 - Authenticating the external caller (API key).
 - Parsing the request to extract the target model (and, for agentic traffic, the MCP tool).
@@ -65,7 +65,7 @@ An **inference cluster** is where models actually run. It hosts the **Praxis Pro
 - Authenticating the calling Praxis Edge/Consumer Gateway (mTLS peer identity).
 - Validating the selected candidate against **provider-local policy**.
 - Injecting any **provider-owned, final-hop credential** for the backend call.
-- Routing to an authorized private inference backend.
+- Routing to an authorized inference backend.
 
 Inference clusters can be heterogeneous (different GPU vendors/generations), different locations (central hall, edge site, sovereign enclave, partner DC), and can expose both **shared** models (available to many organizations) and **dedicated** models (restricted to a single customer; for example a `GPT-OSS (vLLM)` endpoint that only Customer B can access).
 
@@ -91,7 +91,7 @@ client → AI Gateway (MaaS) → Praxis Edge/Consumer GW → (mTLS) → Praxis P
 [#multicluster-inference-routing]
 == Multicluster Inference routing
 
-The promise is **one endpoint**. Users never reason about clusters. Behind that endpoint, the platform chooses *where* each request runs based on signals such as model availability, load, KV-cache hits, latency, token cost, and geo location.
+The promise is **one endpoint**. Behind that endpoint, the platform chooses *where* each request runs based on signals such as model availability, load, KV-cache hits, latency, token cost, and geo location. Users consuming the endpoint do not know how many clusters or model replicas exist.
 
 [#why-multicluster-routing-is-hard]
 === Why Multicluster Routing is Hard
@@ -111,7 +111,7 @@ Challenges presented by Multi-Cluster Routing:
 - **Discovery & liveness**: Which sites exist and which are currently alive.
 - **State propagation**: What each site is serving, and at what capacity/health, without a single central database that becomes a bottleneck or a single point of failure.
 - **Governed placement**: Honoring sovereignty/residency, organization entitlements, and isolation *before* optimizing for latency/cost/utilization.
-- **Hot-path locality**: A request must *not* call Kubernetes, the gossip layer, or the operator to decide where to go; the decision must be served from local state.
+- **Hot-path locality**: Routing decisions must be made with minimal latency and without synchronous dependencies on external systems. The request path must never depend on Kubernetes, the gossip layer (Praxis Grid), or operator services to determine where a request should execute. All routing decisions must be served directly from locally available state, keeping the hot path fast, deterministic, and independent of control-plane availability.
 - **Trust**: A discovered peer is not an authorized peer; identity must be enforced on every request, not assumed from membership.
 - **Usage accounting**: Tokens consumed must be attributed to the right organization and user consistently, no matter which cluster served the request.
 

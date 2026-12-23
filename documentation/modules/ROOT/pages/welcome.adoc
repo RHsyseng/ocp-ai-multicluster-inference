@@ -10,9 +10,9 @@ This lab guides you through configuring and operating a **distributed multiclust
 The lab has two parts:
 
 - **Part one (theory)** introduces the concepts needed to plan and reason about a
-  distributed, multi-cluster inference deployment: the architecture, how routing
-  works across clusters, the components involved, the personas, identity, and the
-  tenancy model.
+  distributed, multi-cluster inference deployment: the architecture, how inference
+  routing works across clusters, the components involved, the personas, identity, and
+  the tenancy model.
 - **Part two (hands-on)** walks through building the platform: onboarding
   inference clusters into a grid, deploying models, configuring smart routing,
   onboarding tenants, and testing the end-to-end experience through a single
@@ -73,10 +73,25 @@ Clipboard is synced between your desktop and the Firefox browser. Your browser m
 |Mario Vázquez
 |Lab Developer / Maintainer
 
-|Scott Collier
-|Lab Reviewer
+|===
+
+[#reviewers]
+== Current Lab Reviewers
 
 |===
+|Name
+
+|David Critch
+
+|Javi Polo
+
+|Mihai Idu
+
+|Rob Fisher
+
+|Scott Collier
+
+|Steven Reichard
 
 //[#past-contributors]
 //== Past Lab Contributors
