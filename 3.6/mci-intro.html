@@ -102,7 +102,7 @@
     <a class="nav-link" href="#journey-to-multicluster-inference">The Journey to Multicluster Inference</a>
   </li>
   <li class="nav-item" data-depth="2">
-    <a class="nav-link" href="#distributed-multicluster-inference-architecture">Distributed Multicluster Inference architecture</a>
+    <a class="nav-link" href="#distributed-multicluster-inference-architecture">Distributed Multicluster Inference Architecture</a>
   </li>
   <li class="nav-item" data-depth="2">
     <a class="nav-link" href="#inference-entrypoint-clusters">Inference Entrypoint Clusters</a>
@@ -409,7 +409,7 @@
 <div class="sectionbody">
 <div class="paragraph">
 <p>Customers already run inference on several clusters (on-prem, a regional site, maybe a cloud burst).
-The painful part is that <strong>each cluster is its own island</strong>:</p>
+The problematic part is that <strong>each cluster is its own island</strong>:</p>
 </div>
 <div class="ulist">
 <ul>
@@ -441,15 +441,15 @@ The painful part is that <strong>each cluster is its own island</strong>:</p>
 <p>Exposing inference capabilities from a <strong>fleet of distributed clusters as a single entity</strong> managed by the provider.</p>
 </li>
 <li>
-<p>Selling those capabilities to customers and doing <strong>chargeback by token consumption or GPU-hours</strong>.</p>
+<p>Monetizing those capabilities to customers and doing <strong>chargeback by token consumption or GPU-hours</strong>.</p>
 </li>
 <li>
-<p>Letting consumers use <strong>shared models</strong> published by the provider, or get <strong>their own models</strong> deployed on the provider&#8217;s distributed infrastructure.</p>
+<p>Letting consumers use <strong>shared models</strong> published by the provider, or <strong>deploy their own models</strong> on the provider&#8217;s distributed infrastructure.</p>
 </li>
 </ul>
 </div>
 <div class="paragraph">
-<p><strong>Who asks for this:</strong> telcos and cloud providers, neoclouds, and enterprise internal providers. Organizations that want to <strong>turn distributed GPU capacity into one service to sell</strong>. Today their apps track every cluster endpoint, platform teams repeat work per cluster, and the business cannot tie GPUs to organizations. The goal is to make many clusters behave like <strong>one governed service</strong>.</p>
+<p><strong>Who is asking for this:</strong> telcos and cloud providers, neoclouds, and enterprise internal providers. Organizations that want to <strong>turn distributed GPU capacity into one service to monetize</strong>. Today their apps track every cluster endpoint, platform teams repeat work per cluster, and the business cannot tie GPUs to organizations. The goal is to make many clusters behave like <strong>one governed service</strong>.</p>
 </div>
 <div class="paragraph">
 <p>Telcos and neoclouds are a natural fit: they already run large distributed deployments across the globe, have operational expertise in highly-available, high-demand environments, and can sell these services both B2B and B2C.</p>
@@ -471,7 +471,7 @@ The painful part is that <strong>each cluster is its own island</strong>:</p>
 <p><strong>Single-tenant multi-cluster governance</strong>: Fleet management for inference; multiple (potentially heterogeneous) clusters under one control plane and AI Gateway, with central policy authority, centralized quota management and routing.</p>
 </li>
 <li>
-<p><strong>Sovereign AI Grid</strong>: Fleet operations, organization onboarding, routing and usage economics operate as one product, letting the operator monetize infrastructure as a token/inference business.</p>
+<p><strong>Sovereign AI Grid</strong>: Turns distributed AI infrastructure into a unified, monetizable network. Combines fleet operations, enterprise onboarding, inference orchestration, and usage-based economics, while giving operators control over data residency, regional execution, and infrastructure monetization.</p>
 </li>
 </ol>
 </div>
@@ -481,10 +481,10 @@ The painful part is that <strong>each cluster is its own island</strong>:</p>
 </div>
 </div>
 <div class="sect1">
-<h2 id="distributed-multicluster-inference-architecture"><a class="anchor" href="#distributed-multicluster-inference-architecture"></a>Distributed Multicluster Inference architecture</h2>
+<h2 id="distributed-multicluster-inference-architecture"><a class="anchor" href="#distributed-multicluster-inference-architecture"></a>Distributed Multicluster Inference Architecture</h2>
 <div class="sectionbody">
 <div class="paragraph">
-<p>The reference architecture separates <strong>where requests enter</strong> from <strong>where inference runs</strong>, connected by an AI Gateway layer.</p>
+<p>The reference architecture separates <strong>where requests originate</strong> from <strong>where inference runs</strong>, connected by an AI Gateway layer.</p>
 </div>
 <div class="imageblock">
 <div class="content">
@@ -498,7 +498,7 @@ The painful part is that <strong>each cluster is its own island</strong>:</p>
 <div class="sect2">
 <h3 id="inference-entrypoint-clusters"><a class="anchor" href="#inference-entrypoint-clusters"></a>Inference Entrypoint Clusters</h3>
 <div class="paragraph">
-<p>An <strong>entrypoint cluster</strong> is where client traffic arrives. It hosts the <strong>MaaS AI Gateway</strong> (API keys, subscriptions, model catalog, auth, rate limiting, token metering; see <a href="components-breakdown.html#models-as-a-service" class="xref page">MaaS</a>) <strong>and</strong> the <strong>Praxis Edge/Consumer gateway</strong> that connects out to the inference clusters. It publishes a <strong>single, stable, model-addressable endpoint</strong> (for example <code><a href="https://inference.example.com/v1" class="bare">https://inference.example.com/v1</a></code>) and is responsible for:</p>
+<p>An <strong>entrypoint cluster</strong> is where client traffic arrives. It hosts the <strong>MaaS AI Gateway</strong> (API keys, subscriptions, model catalog, auth, rate limiting, token metering; see <a href="components-breakdown.html#models-as-a-service" class="xref page">MaaS</a>) <strong>and</strong> the <strong>Praxis Edge/Consumer Gateway</strong> that connects out to the inference clusters. It publishes a <strong>single, stable, model-addressable endpoint</strong> (for example <code><a href="https://inference.example.com/v1" class="bare">https://inference.example.com/v1</a></code>) and is responsible for:</p>
 </div>
 <div class="ulist">
 <ul>
@@ -537,7 +537,7 @@ The painful part is that <strong>each cluster is its own island</strong>:</p>
 <p>Injecting any <strong>provider-owned, final-hop credential</strong> for the backend call.</p>
 </li>
 <li>
-<p>Routing to an authorized private inference backend.</p>
+<p>Routing to an authorized inference backend.</p>
 </li>
 </ul>
 </div>
@@ -597,7 +597,7 @@ The bring your own model (BYOM) feature won&#8217;t be available in the RHOAI 3.
 <h2 id="multicluster-inference-routing"><a class="anchor" href="#multicluster-inference-routing"></a>Multicluster Inference routing</h2>
 <div class="sectionbody">
 <div class="paragraph">
-<p>The promise is <strong>one endpoint</strong>. Users never reason about clusters. Behind that endpoint, the platform chooses <strong>where</strong> each request runs based on signals such as model availability, load, KV-cache hits, latency, token cost, and geo location.</p>
+<p>The promise is <strong>one endpoint</strong>. Behind that endpoint, the platform chooses <strong>where</strong> each request runs based on signals such as model availability, load, KV-cache hits, latency, token cost, and geo location. Users consuming the endpoint do not know how many clusters or model replicas exist.</p>
 </div>
 <div class="sect2">
 <h3 id="why-multicluster-routing-is-hard"><a class="anchor" href="#why-multicluster-routing-is-hard"></a>Why Multicluster Routing is Hard</h3>
@@ -641,7 +641,7 @@ The bring your own model (BYOM) feature won&#8217;t be available in the RHOAI 3.
 <p><strong>Governed placement</strong>: Honoring sovereignty/residency, organization entitlements, and isolation <strong>before</strong> optimizing for latency/cost/utilization.</p>
 </li>
 <li>
-<p><strong>Hot-path locality</strong>: A request must <strong>not</strong> call Kubernetes, the gossip layer, or the operator to decide where to go; the decision must be served from local state.</p>
+<p><strong>Hot-path locality</strong>: Routing decisions must be made with minimal latency and without synchronous dependencies on external systems. The request path must never depend on Kubernetes, the gossip layer (Praxis Grid), or operator services to determine where a request should execute. All routing decisions must be served directly from locally available state, keeping the hot path fast, deterministic, and independent of control-plane availability.</p>
 </li>
 <li>
 <p><strong>Trust</strong>: A discovered peer is not an authorized peer; identity must be enforced on every request, not assumed from membership.</p>
